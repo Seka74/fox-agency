@@ -25,8 +25,8 @@
       title: 'المتاجر الإلكترونية ببوابات الدفع',
       desc: 'متجر إلكتروني احترافي سريع جاهز للبيع في 3–5 أيام ومربوط ببوابات الدفع المصرية وشركات الشحن.',
       points: ['بوابات Paymob / Kashier / Fawry / InstaPay / COD', 'ربط Meta Pixel & TikTok Pixel للتمويل', 'إمكانية ربط المخزون مع FOX POS'],
-      linkText: 'اطلب متجرك الآن',
-      linkUrl: null,
+      linkText: 'جرّب المتجر الحي (Live Demo)',
+      linkUrl: 'https://seka74.github.io/fox-commerce-demo/',
       quoteTopic: 'متجر إلكتروني ببوابات دفع'
     },
     {
