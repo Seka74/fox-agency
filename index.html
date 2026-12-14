@@ -579,8 +579,8 @@
     function openBotSim() { $('botModalBg').classList.add('open'); }
     function closeModals() { $('orderModalBg').classList.remove('open'); $('botModalBg').classList.remove('open'); }
 
-    // Optional: set your own free Cloudflare Worker / Gemini proxy URL here for unlimited LLM calls
-    const CUSTOM_AI_ENDPOINT = '';
+    // Live Private Cloudflare Worker -> Google Gemini 3.5 Flash Lite (100% server-side, zero exposed keys)
+    const CUSTOM_AI_ENDPOINT = 'https://fox-systems-bot.fox-agency-eg.workers.dev/chat';
 
     const BOT_SYSTEM_PROMPT = `أنت المساعد الذكي الرسمي لشركة FOX Agency بإدارة م / السيد علام (واتساب: 01558565832).
 تحدث بعامية مصرية راقية ومختصرة بدون إيموجيز. أجب على أي سؤال عام أو تقني بذكاء، وعن خدمات FOX Agency بدقة:
