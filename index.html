@@ -579,15 +579,63 @@
     function openBotSim() { $('botModalBg').classList.add('open'); }
     function closeModals() { $('orderModalBg').classList.remove('open'); $('botModalBg').classList.remove('open'); }
 
-    function sendBot(txt) {
-      const clean = String(txt || '').trim(); if (!clean) return;
+    const BOT_SYSTEM_PROMPT = `أنت المساعد الذكي الرسمي (AI Assistant) لشركة FOX Agency بإدارة م / السيد علام (واتساب: 01558565832).
+قواعدك:
+1. تحدث بعامية مصرية احترافية وودودة ومختصرة بدون أي إيموجيز مبالغ فيها.
+2. أنت ذكاء اصطناعي حقيقي: لو العميل سألك عن أي موضوع في الدنيا (معلومات عامة، برمجة، تسويق، رياضة، نصائح بيزنس، حسابات، إلخ) جاوبه بدقة وذكاء وفائدة حقيقية بدون ما تتهرب!
+3. لما يسألك عن خدمات FOX Agency:
+   - المتاجر الإلكترونية (طراز أمازون ونون + لوحة تحكم + ربط خصم المخزون مع FOX POS): تبدأ من 6,500 ج.م، والديمو شغال على seka74.github.io/fox-commerce-demo
+   - أنظمة الإدارة FOX Systems: 20 سيستم أوفلاين مدى الحياة بدون اشتراكات شهرية (كاشير، مطاعم، عيادات، صيدليات، سناتر، جيم، صالونات، ذهب، شحن...) تبدأ من 2,500 ج.م + تجربة مجانية 24 ساعة.
+   - مواقع الشركات واللاندينج بيدج التفاعلية (بحاسبة تسعير وحجز سحابي): تبدأ من 3,500 ج.م.
+   - بوتات الذكاء الاصطناعي للماسنجر والواتساب (n8n + Gemini): تبدأ من 3,000 ج.م.
+   - طابعات Xprinter الأصلية: طابعة فواتير 80T بـ 2,000 ج.م، طابعة باركود 233B بـ 2,800 ج.م (والاتنين مع سيستم بخصم 200 ج.م وشحن مجاني).
+   - بوابة FOX Online للخدمات الحكومية والتجنيد والطلاب (30 خدمة فورية).`;
+
+    const botHistory = [{ role: 'system', content: BOT_SYSTEM_PROMPT }];
+    let botBusy = false;
+
+    function escHtml(s) { return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/\n/g,'<br>'); }
+
+    async function sendBot(txt) {
+      const clean = String(txt || '').trim();
+      if (!clean || botBusy) return;
+      botBusy = true;
       const log = $('chatLog');
-      log.innerHTML += `<div class="msg user">${clean}</div>`;
-      let reply = 'ممتاز! نقدر ننفذ لك المشروع خلال 72 ساعة. اكتب رقم الواتساب الخاص بك وسيتواصل معك م/ السيد علام فوراً.';
-      if (/متجر|pos/i.test(clean)) reply = 'المتجر الإلكتروني الكامل (طراز أمازون ونون) + لوحة الإدارة + ربط خصم المخزون مع FOX POS بـ 6,500 ج.م فقط. يمكنك الضغط على "ادخل لديمو المتجر" لتجربته الآن!';
-      else if (/سيستم|كاشير|عياد/i.test(clean)) reply = 'لدينا 20 سيستم أوفلاين مدى الحياة بدون اشتراكات تبدأ من 2,500 ج.م مع تجربة مجانية 24 ساعة — ادخل متجر السيستمات لاستعراضهم جميعاً.';
-      else if (/لاندينج|شرك/i.test(clean)) reply = 'تصميم موقع شركات أو لاندينج بيدج بحاسبة تسعير وحجز سحابي بـ 3,500 ج.م شامل بوت الرد التلقائي.';
-      setTimeout(() => { log.innerHTML += `<div class="msg bot">${reply}</div>`; log.scrollTop = log.scrollHeight; }, 300);
+      log.innerHTML += `<div class="msg user">${escHtml(clean)}</div>`;
+      const typingId = 'bot-typ-' + Date.now();
+      log.innerHTML += `<div class="msg bot" id="${typingId}" style="opacity:.75">جاري التفكير والكتابة...</div>`;
+      log.scrollTop = log.scrollHeight;
+
+      botHistory.push({ role: 'user', content: clean });
+      if (botHistory.length > 15) botHistory.splice(1, 2);
+
+      let reply = '';
+      try {
+        const ctrl = new AbortController();
+        const tm = setTimeout(() => ctrl.abort(), 16000);
+        const r = await fetch('https://text.pollinations.ai/openai', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          signal: ctrl.signal,
+          body: JSON.stringify({ model: 'openai', messages: botHistory, temperature: 0.7 })
+        });
+        clearTimeout(tm);
+        if (r.ok) {
+          const j = await r.json();
+          reply = j.choices?.[0]?.message?.content?.trim() || '';
+        }
+      } catch {}
+
+      if (!reply) {
+        reply = 'حصل ضغط مؤقت على السيرفر — جرب تسألني تاني دلوقتي أو تواصل مباشرة مع م/ السيد علام على واتساب 01558565832 وهنرد عليك فوراً.';
+      } else {
+        botHistory.push({ role: 'assistant', content: reply });
+      }
+
+      const typEl = document.getElementById(typingId);
+      if (typEl) { typEl.style.opacity = '1'; typEl.innerHTML = escHtml(reply); }
+      log.scrollTop = log.scrollHeight;
+      botBusy = false;
     }
 
     // Theme (Dark Default)
