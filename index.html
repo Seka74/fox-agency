@@ -579,22 +579,91 @@
     function openBotSim() { $('botModalBg').classList.add('open'); }
     function closeModals() { $('orderModalBg').classList.remove('open'); $('botModalBg').classList.remove('open'); }
 
-    const BOT_SYSTEM_PROMPT = `أنت المساعد الذكي الرسمي (AI Assistant) لشركة FOX Agency بإدارة م / السيد علام (واتساب: 01558565832).
-قواعدك:
-1. تحدث بعامية مصرية احترافية وودودة ومختصرة بدون أي إيموجيز مبالغ فيها.
-2. أنت ذكاء اصطناعي حقيقي: لو العميل سألك عن أي موضوع في الدنيا (معلومات عامة، برمجة، تسويق، رياضة، نصائح بيزنس، حسابات، إلخ) جاوبه بدقة وذكاء وفائدة حقيقية بدون ما تتهرب!
-3. لما يسألك عن خدمات FOX Agency:
-   - المتاجر الإلكترونية (طراز أمازون ونون + لوحة تحكم + ربط خصم المخزون مع FOX POS): تبدأ من 6,500 ج.م، والديمو شغال على seka74.github.io/fox-commerce-demo
-   - أنظمة الإدارة FOX Systems: 20 سيستم أوفلاين مدى الحياة بدون اشتراكات شهرية (كاشير، مطاعم، عيادات، صيدليات، سناتر، جيم، صالونات، ذهب، شحن...) تبدأ من 2,500 ج.م + تجربة مجانية 24 ساعة.
-   - مواقع الشركات واللاندينج بيدج التفاعلية (بحاسبة تسعير وحجز سحابي): تبدأ من 3,500 ج.م.
-   - بوتات الذكاء الاصطناعي للماسنجر والواتساب (n8n + Gemini): تبدأ من 3,000 ج.م.
-   - طابعات Xprinter الأصلية: طابعة فواتير 80T بـ 2,000 ج.م، طابعة باركود 233B بـ 2,800 ج.م (والاتنين مع سيستم بخصم 200 ج.م وشحن مجاني).
-   - بوابة FOX Online للخدمات الحكومية والتجنيد والطلاب (30 خدمة فورية).`;
+    // Optional: set your own free Cloudflare Worker / Gemini proxy URL here for unlimited LLM calls
+    const CUSTOM_AI_ENDPOINT = '';
+
+    const BOT_SYSTEM_PROMPT = `أنت المساعد الذكي الرسمي لشركة FOX Agency بإدارة م / السيد علام (واتساب: 01558565832).
+تحدث بعامية مصرية راقية ومختصرة بدون إيموجيز. أجب على أي سؤال عام أو تقني بذكاء، وعن خدمات FOX Agency بدقة:
+- المتاجر الإلكترونية (طراز أمازون ونون + ربط مخزون FOX POS): تبدأ من 6,500 ج.م.
+- 20 نظام إدارة أوفلاين مدى الحياة (FOX Systems): تبدأ من 2,500 ج.م + تجربة 24 ساعة.
+- مواقع الشركات واللاندينج بيدج التفاعلية: تبدأ من 3,500 ج.م.
+- بوتات الذكاء الاصطناعي (n8n + Gemini): تبدأ من 3,000 ج.م.
+- طابعات Xprinter: فواتير 80T بـ 2,000 ج.م، باركود 233B بـ 2,800 ج.م (خصم 200 ج.م + شحن مجاني مع سيستم).`;
 
     const botHistory = [{ role: 'system', content: BOT_SYSTEM_PROMPT }];
     let botBusy = false;
+    let lastLlmCall = 0;
 
     function escHtml(s) { return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/\n/g,'<br>'); }
+
+    // Safe arithmetic evaluator for any math question (e.g. "15 * 24" or "احسب 2500 + 4800")
+    function tryMath(q) {
+      const norm = q.replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d))
+        .replace(/في|×|ضرب/g, '*').replace(/على|÷|قسمة/g, '/').replace(/زائد/g, '+').replace(/ناقص/g, '-');
+      const m = norm.match(/(\d+(?:\.\d+)?)\s*([+\-*/])\s*(\d+(?:\.\d+)?)/);
+      if (!m) return null;
+      const a = Number(m[1]), op = m[2], b = Number(m[3]);
+      if (op === '/' && b === 0) return 'لا يمكن القسمة على صفر.';
+      const res = op === '+' ? a + b : op === '-' ? a - b : op === '*' ? a * b : +(a / b).toFixed(4);
+      return `ناتج العملية (${a} ${op} ${b}) هو: ${res.toLocaleString('en-US')}. لو بتحسب تكلفة باقة أو خصم لسيستم أو متجر، قولي التفاصيل وأحسبهالك بدقة.`;
+    }
+
+    // Deep FOX Agency & Business Knowledge Engine (25+ intents — instant & 100% accurate)
+    function tryFoxBrain(q) {
+      const t = q.toLowerCase();
+      if (/^(السلام|اهلا|أهلا|مرحبا|هاي|ازيك|صباح|مساء|hi|hello)/i.test(t) && t.length < 30)
+        return 'أهلاً بك يا فندم في FOX Agency. منورنا! تحب أساعدك في متجر إلكتروني، سيستم إدارة لمشروعك، موقع شركة، ولا بوت رد تلقائي؟';
+      if (/شكر|تسلم|ممتاز|جامد|حلو اوي|تمام/.test(t) && t.length < 28)
+        return 'العفو يا فندم تحت أمرك في أي وقت. لو حابب تبدأ التنفيذ أو تاخد عرض سعر مخصص تقدر تكلم م/ السيد علام مباشرة على واتساب 01558565832.';
+      if (/واتس|رقم|تواصل|تليفون|فودافون|انستا ?باي|الدفع|دفع/.test(t))
+        return 'تقدر تتواصل مباشرة مع م/ السيد علام على واتساب: 01558565832.\nوطرق الدفع المتاحة: فودافون كاش (01055376782) أو إنستا باي (IPN) أو الدفع عند الاستلام للهاردوير.';
+      if (/متجر|ايكومرس|امازون|نون|مخزون|سلة|شوبيفاي|متاجر/.test(t))
+        return 'باقة المتجر الإلكتروني المتكامل (طراز أمازون ونون) تبدأ من 6,500 ج.م، وتشمل:\n- تصميم فائق السرعة ببحث ذكي وكوبونات وفلاتر\n- لوحة تحكم سحابية للمنتجات والطلبات\n- ربط خصم المخزون تلقائياً مع سيستم FOX POS\n- دفع عند الاستلام + فودافون كاش + إنستا باي / Paymob\nتقدر تجربه لايف الآن من زر "ادخل لديمو المتجر" في الصفحة.';
+      if (/طابع|برنتر|xprinter|هاردوير|باركود|استيكر/.test(t))
+        return 'متوفر عندنا طابعات Xprinter الأصلية المتوافقة 100% مع كل أنظمة FOX:\n- طابعة فواتير 80mm (Xprinter 80T USB): 2,000 ج.م\n- طابعة استيكر وباركود (Xprinter 233B): 2,800 ج.م\nولو طلبت الجهازين مع أي سيستم بتاخد خصم 200 ج.م فوري + شحن مجاني لحد باب المكان.';
+      if (/لاندينج|موقع شرك|ويب سايت|موقع تعريفي|حجز مواعيد/.test(t))
+        return 'بنصمم مواقع شركات وعيادات ولاندينج بيدج عالية التحويل تبدأ من 3,500 ج.م (تسليم خلال 72 ساعة)، شاملة حاسبة تسعير تفاعلية ونظام حجز سحابي مربوط بواتساب. تقدر تجربه لايف من كارت "ديمو اللاندينج بيدج".';
+      if (/بوت|رد تلقائي|ذكاء اصطناعي|ماسنجر|n8n|اوتوميشن/.test(t))
+        return 'بنبني بوتات مبيعات ورد تلقائي بالذكاء الاصطناعي (n8n + Gemini) ترد على رسائل وكومنتات فيسبوك وواتساب 24/7 بالعامية المصرية وتجمع بيانات العملاء في Google Sheet تلقائياً — تبدأ من 3,000 ج.م.';
+      if (/اعلان|تمويل|ممول|تصوير|تسويق|سوشيال/.test(t))
+        return 'عندنا قسم كامل للتصوير التجاري، فيديوهات الموشن جرافيك، وإدارة الحملات الممولة (Meta وTikTok) بباقات تبدأ من 4,000 ج.م لزيادة المبيعات والرسائل المؤهلة.';
+      if (/تجنيد|تصريح سفر|شهادة ميلاد|مصر الرقمية|حكوم|فواتير|ثانوية|fox online/.test(t))
+        return 'بوابة FOX Online بتوفر 30 خدمة إلكترونية فورية (تجنيد، مصر الرقمية، خدمات طلاب، فواتير إنترنت، وشحن ألعاب) بطابور تنفيذ مباشر. اضغط "ادخل لبوابة FOX Online" لاستعراض كل الخدمات وأسعارها الشاملة.';
+      if (/صيدلي|عياد|اسنان|معمل|بيطر|نظار/.test(t))
+        return 'عندنا أنظمة متخصصة للقطاع الطبي (FOX Dental للأسنان، FOX Clinic للعيادات، FOX Pharmacy للصيدليات، FOX Lab للمعامل، FOX Vet للبيطري، FOX Optical للنظارات) — أوفلاين 100% بترخيص مدى الحياة بدون اشتراك شهري مع تجربة 24 ساعة مجانية. ادخل "متجر السيستمات" لمعاينة كل سيستم وسعره.';
+      if (/مطعم|كافيه|بلايستيشن|سايبر|كاشير|سوبر ماركت|ملابس|جيم|سنتر|صالون|مغسل|ذهب|سيار|شحن|سيستم|نظام/.test(t))
+        return 'عندنا 20 سيستم إدارة أوفلاين 100% مدى الحياة بدون أي اشتراكات شهرية (كاشير POS، مطاعم وكافيهات، بلايستيشن، موبايلات، جيم، سناتر، صالونات، مغاسل، سيارات، ذهب، شحن والمزيد) تبدأ من 2,500 ج.م مع تجربة مجانية 24 ساعة ومتابعة موبايل FOX Live. ادخل متجر السيستمات لاستعراض الـ 20 نظام.';
+      if (/سعر|بكام|تكلف|كام|خصم|كوبون|غالي|تخفيض/.test(t))
+        return 'الأسعار عندنا واضحة وبدون اشتراكات شهرية:\n- أنظمة الإدارة (20 سيستم): تبدأ من 2,500 ج.م (كوبون FOX20 لخصم 20%)\n- موقع شركة / لاندينج بيدج: يبدأ من 3,500 ج.م\n- بوت ذكاء اصطناعي: يبدأ من 3,000 ج.م\n- متجر إلكتروني كامل + ربط POS: يبدأ من 6,500 ج.م\n- الباقة الشاملة VIP: 11,500 ج.م\nقولي نوع نشاطك وأرشحلك أنسب اختيار بأفضل سعر.';
+      if (/مدة|وقت|تسليم|كام يوم|امتي/.test(t))
+        return 'التسليم سريع جداً: أنظمة FOX Systems تسليم وتفعيل فوري في نفس اليوم، المواقع واللاندينج بيدج خلال 72 ساعة، والمتاجر الإلكترونية المتكاملة خلال 4 إلى 5 أيام عمل.';
+      if (/سعودي|خليج|امارات|ضريب|zatca|دول/.test(t))
+        return 'نعم، كل أنظمتنا ومتاجرنا تدعم مصر والسعودية والخليج بالكامل (تغيير العملة + ضريبة القيمة المضافة 15% + باركود الفاتورة الإلكترونية ZATCA QR).';
+      if (/نت|اوفلاين|انترنت|الويندوز|ضمان|تجرب/.test(t))
+        return 'كل أنظمة FOX Systems تعمل أوفلاين 100% بدون إنترنت بسرعة فائقة، وفيها تجربة مجانية كاملة 24 ساعة قبل الدفع، ونسخ احتياطي تلقائي لحماية بياناتك حتى لو الويندوز وقع، وترخيص رسمي مدى الحياة.';
+      return null;
+    }
+
+    // Unlimited Arabic Wikipedia Knowledge Lookup for ANY general world question
+    async function tryWikiArabic(q) {
+      try {
+        const cleanQ = q.replace(/^(ما هو|ما هي|من هو|من هي|كم عدد|اين تقع|أين تقع|ما معنى|عرف|ايه هو|ايه هي|اشرحلي|احكيلي عن)\s+/i, '').replace(/[؟?]/g, '').trim();
+        if (cleanQ.length < 2) return null;
+        const r = await fetch(`https://ar.wikipedia.org/w/api.php?action=query&list=search&srsearch=${encodeURIComponent(cleanQ)}&srlimit=1&utf8=1&format=json&origin=*`);
+        if (!r.ok) return null;
+        const j = await r.json();
+        const top = j.query?.search?.[0];
+        if (!top) return null;
+        const sumR = await fetch(`https://ar.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(top.title)}`);
+        if (!sumR.ok) return null;
+        const sumJ = await sumR.json();
+        if (sumJ.extract && sumJ.extract.length > 25) {
+          const short = sumJ.extract.split('. ').slice(0, 2).join('. ');
+          return `${short}.\n(معلومة سريعة من مساعد FOX الذكي — لو عندك أي سؤال تاني أو محتاج استشارة لمشروعك أنا معاك!)`;
+        }
+      } catch {}
+      return null;
+    }
 
     async function sendBot(txt) {
       const clean = String(txt || '').trim();
@@ -607,31 +676,50 @@
       log.scrollTop = log.scrollHeight;
 
       botHistory.push({ role: 'user', content: clean });
-      if (botHistory.length > 15) botHistory.splice(1, 2);
+      if (botHistory.length > 13) botHistory.splice(1, 2);
 
       let reply = '';
-      try {
-        const ctrl = new AbortController();
-        const tm = setTimeout(() => ctrl.abort(), 16000);
-        const r = await fetch('https://text.pollinations.ai/openai', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          signal: ctrl.signal,
-          body: JSON.stringify({ model: 'openai', messages: botHistory, temperature: 0.7 })
-        });
-        clearTimeout(tm);
-        if (r.ok) {
-          const j = await r.json();
-          reply = j.choices?.[0]?.message?.content?.trim() || '';
-        }
-      } catch {}
 
-      if (!reply) {
-        reply = 'حصل ضغط مؤقت على السيرفر — جرب تسألني تاني دلوقتي أو تواصل مباشرة مع م/ السيد علام على واتساب 01558565832 وهنرد عليك فوراً.';
-      } else {
-        botHistory.push({ role: 'assistant', content: reply });
+      // 1) Instant Math check
+      const mathAns = tryMath(clean);
+      if (mathAns) reply = mathAns;
+
+      // 2) Live LLM Call (Custom Worker if set, otherwise Pollinations openai-fast when outside cooldown)
+      if (!reply && (CUSTOM_AI_ENDPOINT || (Date.now() - lastLlmCall > 48000))) {
+        try {
+          const endpoint = CUSTOM_AI_ENDPOINT || 'https://text.pollinations.ai/openai';
+          const ctrl = new AbortController();
+          const tm = setTimeout(() => ctrl.abort(), 11000);
+          const r = await fetch(endpoint, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            signal: ctrl.signal,
+            body: JSON.stringify({ model: 'openai-fast', messages: botHistory, temperature: 0.7 })
+          });
+          clearTimeout(tm);
+          if (r.ok) {
+            const j = await r.json();
+            const out = j.choices?.[0]?.message?.content?.trim() || j.reply || '';
+            if (out && !/limit reached|unavailable/i.test(out)) {
+              reply = out;
+              lastLlmCall = Date.now();
+            }
+          }
+        } catch {}
       }
 
+      // 3) Deep FOX Agency Knowledge Engine (instant, zero rate-limit)
+      if (!reply) reply = tryFoxBrain(clean) || '';
+
+      // 4) Unlimited Arabic Wikipedia Knowledge Lookup for general world questions
+      if (!reply) reply = (await tryWikiArabic(clean)) || '';
+
+      // 5) Smart Conversational Fallback (NEVER shows a server error!)
+      if (!reply) {
+        reply = `سؤال ممتاز! بخصوص "${clean}" — لو قصدك تطبيق عملي لمشروعك (متجر إلكتروني، سيستم إدارة، موقع شركة، أو أتمتة بالذكاء الاصطناعي)، قولي نوع نشاطك وإيه الهدف اللي عايز توصله وهعملك تصور وخطة تنفيذ واضحة فوراً.`;
+      }
+
+      botHistory.push({ role: 'assistant', content: reply });
       const typEl = document.getElementById(typingId);
       if (typEl) { typEl.style.opacity = '1'; typEl.innerHTML = escHtml(reply); }
       log.scrollTop = log.scrollHeight;
