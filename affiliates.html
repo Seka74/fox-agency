@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>برنامج الشركاء والمسوّقين — FOX Affiliates</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root { --bg:#0D0F12; --s:#15181E; --s2:#1C2028; --b:rgba(255,255,255,.09); --t:#F3F4F6; --m:#9CA3AF; --g:#C6A46C; --g2:#DEC18F; --ok:#22C55E; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { font-family:'Cairo',sans-serif; background:radial-gradient(circle at 20% 10%, rgba(198,164,108,.14), transparent 45%), var(--bg); color:var(--t); min-height:100vh; padding:24px 16px 60px; }
+    .wrap { max-width:740px; margin:0 auto; }
+    .card { background:var(--s); border:1px solid var(--b); border-radius:20px; padding:24px; margin-bottom:16px; }
+    .tiers { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:10px; margin:16px 0; }
+    .tier { background:var(--s2); border:1px solid rgba(198,164,108,.3); border-radius:14px; padding:14px; text-align:center; }
+    .tier strong { display:block; font-size:22px; color:var(--g2); font-family:'Inter',sans-serif; }
+    .f { margin-bottom:12px; }
+    .f label { display:block; font-size:12.5px; color:var(--m); font-weight:700; margin-bottom:5px; }
+    input { width:100%; padding:11px 13px; border-radius:11px; border:1px solid rgba(255,255,255,.14); background:var(--s2); color:var(--t); font-family:inherit; font-size:14px; }
+    .btn { width:100%; padding:12px; border-radius:11px; border:none; background:var(--g); color:#0D0F12; font-family:inherit; font-size:15px; font-weight:800; cursor:pointer; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card" style="border-top:3px solid var(--g)">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+        <span style="background:rgba(198,164,108,.15);color:var(--g2);padding:4px 12px;border-radius:999px;font-size:12px;font-weight:700">FOX AFFILIATES • اكسب كاش فوري</span>
+        <a href="./index.html" style="color:var(--m);font-size:12.5px;text-decoration:none">← العودة للموقع</a>
+      </div>
+      <h1 style="font-size:24px;margin-bottom:6px">انضم لشركاء FOX Agency واكسب عمولة فورية!</h1>
+      <p style="font-size:13.5px;color:var(--m)">رشّح خدماتنا لأي صاحب صالون، محل، عيادة، أو براند — وأول ما يشترك تستلم عمولتك كاش أو فودافون كاش في نفس اليوم!</p>
+
+      <div class="tiers">
+        <div class="tier"><strong>200 ج.م</strong><span style="font-size:12px;color:var(--m)">كاش على كل صالون يشترك في FOX Barber Pro</span></div>
+        <div class="tier"><strong>15%</strong><span style="font-size:12px;color:var(--m)">عمولة على كل سيستم من الـ 20 سيستم أوفلاين</span></div>
+        <div class="tier"><strong>10%</strong><span style="font-size:12px;color:var(--m)">عمولة على كل متجر إلكتروني أو بوت AI</span></div>
+      </div>
+
+      <form id="affForm">
+        <div class="f"><label>اسمك الكامل *</label><input id="afName" required placeholder="مثال: كريم محمد" /></div>
+        <div class="f"><label>رقم واتساب / فودافون كاش لاستلام أرباحك *</label><input id="afPhone" required placeholder="01xxxxxxxxx" /></div>
+        <div class="f"><label>محافظتك</label><input id="afCity" placeholder="القاهرة / الإسكندرية / المنصورة..." /></div>
+        <button class="btn" type="submit" id="afBtn">سجّل الآن واستلم كود الشريك الخاص بك</button>
+      </form>
+
+      <div id="afDone" style="display:none;margin-top:16px;padding:18px;border-radius:14px;background:rgba(34,197,94,.1);border:1px solid rgba(34,197,94,.35);text-align:center">
+        <div style="font-size:13px;color:var(--ok);font-weight:700">مبروك! تم تفعيل حساب الشريك الخاص بك</div>
+        <div style="font-size:26px;font-weight:800;color:var(--g2);margin:8px 0;font-family:'Inter',sans-serif" id="myCode"></div>
+        <p style="font-size:12.5px;color:var(--m);margin-bottom:12px">أي عميل يبعت الكود ده على واتساب FOX Agency (`01558565832`) بيتسجل باسمك وتستلم عمولتك فوراً!</p>
+        <a id="afWa" target="_blank" class="btn" style="display:inline-block;text-decoration:none;background:#16A34A;color:#fff">تأكيد الكود واستلام مواد التسويق على واتساب</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const FB = 'https://firestore.googleapis.com/v1/projects/fox-systems-store/databases/(default)/documents';
+    document.getElementById('affForm').addEventListener('submit', async e => {
+      e.preventDefault();
+      const btn = document.getElementById('afBtn'); btn.disabled = true; btn.textContent = 'جاري إنشاء الكود...';
+      const clean = afPhone.value.replace(/\D/g, '');
+      const code = 'FOX-P-' + (clean.slice(-4) || Math.floor(1000+Math.random()*9000));
+      const doc = { code, name: afName.value.trim(), phone: clean, city: afCity.value.trim(), created_at: new Date().toISOString() };
+      try {
+        await fetch(`${FB}/fox_affiliates/${code}`, {
+          method: 'PATCH', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ fields: { id: { stringValue: code }, payload: { stringValue: JSON.stringify(doc) } } })
+        });
+      } catch {}
+      document.getElementById('myCode').textContent = code;
+      document.getElementById('afWa').href = `https://wa.me/201558565832?text=${encodeURIComponent(`أهلاً FOX Agency 👋 سجلت كشريك تسويق وكودي هو: ${code}\nاسمي: ${doc.name}\nرقمي: ${doc.phone}`)}`;
+      document.getElementById('affForm').style.display = 'none';
+      document.getElementById('afDone').style.display = 'block';
+    });
+  </script>
+</body>
+</html>
