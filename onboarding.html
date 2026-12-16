@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>استلام بيانات مشروعك — FOX Agency Onboarding</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root { --bg:#0D0F12; --s:#15181E; --s2:#1C2028; --b:rgba(255,255,255,.09); --t:#F3F4F6; --m:#9CA3AF; --g:#C6A46C; --g2:#DEC18F; --ok:#22C55E; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { font-family:'Cairo',sans-serif; background:radial-gradient(circle at 80% 5%, rgba(198,164,108,.12), transparent 45%), var(--bg); color:var(--t); min-height:100vh; padding:24px 16px 60px; }
+    .box { max-width:700px; margin:0 auto; background:var(--s); border:1px solid var(--b); border-top:3px solid var(--g); border-radius:20px; padding:26px; }
+    h1 { font-size:23px; color:#fff; margin-bottom:4px; }
+    .sub { font-size:13.5px; color:var(--m); margin-bottom:20px; }
+    .g2 { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+    @media(max-width:600px){ .g2 { grid-template-columns:1fr; } }
+    .f { margin-bottom:13px; }
+    .f label { display:block; font-size:12.5px; font-weight:700; color:var(--m); margin-bottom:5px; }
+    input, select, textarea { width:100%; padding:11px 13px; border-radius:11px; border:1px solid rgba(255,255,255,.14); background:var(--s2); color:var(--t); font-family:inherit; font-size:14px; outline:none; }
+    input:focus, select:focus, textarea:focus { border-color:var(--g); }
+    .btn { width:100%; padding:13px; border-radius:12px; border:none; background:var(--g); color:#0D0F12; font-family:inherit; font-size:15px; font-weight:800; cursor:pointer; }
+    .done { display:none; text-align:center; padding:22px 10px; }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+      <span style="background:rgba(198,164,108,.15);color:var(--g2);padding:4px 12px;border-radius:999px;font-size:12px;font-weight:700">FOX AGENCY • CLIENT ONBOARDING</span>
+      <a href="./index.html" style="color:var(--m);font-size:12.5px;text-decoration:none">← العودة للموقع</a>
+    </div>
+    <h1>نموذج استلام بيانات مشروعك</h1>
+    <p class="sub">املأ بيانات مشروعك مرة واحدة بوضوح عشان نبدأ التنفيذ فوراً ونطلعلك شغل باسمك وهويتك بدون أي تأخير.</p>
+
+    <form id="onbForm">
+      <div class="g2">
+        <div class="f"><label>اسمك الكامل *</label><input id="cName" required placeholder="مثال: كابتن / أستاذ ..." /></div>
+        <div class="f"><label>رقم الواتساب للتواصل *</label><input id="cPhone" required placeholder="01xxxxxxxxx" /></div>
+      </div>
+      <div class="g2">
+        <div class="f"><label>اسم المشروع / الصالون / المتجر *</label><input id="bName" required placeholder="مثال: صالون البرنس VIP" /></div>
+        <div class="f"><label>الخدمة المتعاقد عليها *</label>
+          <select id="bSvc">
+            <option>تطبيق FOX Barber Pro (حلاقين)</option>
+            <option>متجر إلكتروني احترافي (E-Commerce)</option>
+            <option>موقع تعريفي / صفحة هبوط (Landing Page)</option>
+            <option>بوت ذكاء اصطناعي (فيسبوك / إنستا / واتساب)</option>
+            <option>نظام FOX Systems أوفلاين + هاردوير</option>
+            <option>تسويق ممول ومونتاج فيديوهات</option>
+          </select>
+        </div>
+      </div>
+      <div class="g2">
+        <div class="f"><label>العنوان والمحافظة</label><input id="bAddr" placeholder="المدينة — الشارع" /></div>
+        <div class="f"><label>مواعيد العمل اليومية ويوم الإجازة</label><input id="bHours" placeholder="مثال: 12 ظهراً لـ 12 ليلاً — بدون إجازة" /></div>
+      </div>
+      <div class="f"><label>الخدمات / المنتجات والأسعار (أو أسماء الحلاقين والكراسي)</label><textarea id="bDetails" rows="4" placeholder="اكتب قائمة الخدمات والأسعار أو تفاصيل مشروعك هنا..."></textarea></div>
+      <div class="f"><label>روابط صفحاتك (فيسبوك / إنستا / Google Maps) أو الألوان المفضلة</label><input id="bLinks" placeholder="روابط الصفحات أو اللون المفضل لهويتك" /></div>
+      <button class="btn" type="submit" id="subBtn">إرسال البيانات وفتح واتساب لتأكيد البدء</button>
+    </form>
+
+    <div class="done" id="doneBox">
+      <h2 style="color:var(--ok);margin-bottom:8px">تم استلام بيانات مشروعك بنجاح!</h2>
+      <p style="color:var(--m);margin-bottom:16px">اتسجلت بياناتك سحابياً في FOX Agency — اضغط الزرار لإرسال اللوجو أو الصور مباشرة على واتساب.</p>
+      <a id="waConfirm" target="_blank" class="btn" style="display:inline-block;text-decoration:none;background:#16A34A;color:#fff">إرسال اللوجو وتأكيد البدء على واتساب</a>
+    </div>
+  </div>
+
+  <script>
+    const FB = 'https://firestore.googleapis.com/v1/projects/fox-systems-store/databases/(default)/documents';
+    document.getElementById('onbForm').addEventListener('submit', async e => {
+      e.preventDefault();
+      const btn = document.getElementById('subBtn');
+      btn.disabled = true; btn.textContent = 'جاري الحفظ...';
+      const id = 'ONB-' + Date.now();
+      const data = {
+        id, name: cName.value.trim(), phone: cPhone.value.trim(),
+        business: bName.value.trim(), service: bSvc.value,
+        address: bAddr.value.trim(), hours: bHours.value.trim(),
+        details: bDetails.value.trim(), links: bLinks.value.trim(),
+        created_at: new Date().toISOString()
+      };
+      try {
+        await fetch(`${FB}/fox_onboarding_orders/${id}`, {
+          method: 'PATCH', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ fields: { id: { stringValue: id }, payload: { stringValue: JSON.stringify(data) } } })
+        });
+      } catch {}
+      const msg = encodeURIComponent(`أهلاً FOX Agency 👋\nبعتلك بيانات مشروعي عبر نموذج الاستلام (${id}):\n• الاسم: ${data.name}\n• المشروع: ${data.business}\n• الخدمة: ${data.service}\n• العنوان: ${data.address}\n• التفاصيل: ${data.details}`);
+      document.getElementById('waConfirm').href = `https://wa.me/201558565832?text=${msg}`;
+      document.getElementById('onbForm').style.display = 'none';
+      document.getElementById('doneBox').style.display = 'block';
+    });
+  </script>
+</body>
+</html>
