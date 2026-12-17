@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>FOX Clinic Queue — حجز ومتابعة دور العيادات لايف</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root { --bg:#0B111B; --s:#131C2B; --s2:#1B2638; --b:rgba(255,255,255,.09); --t:#F3F4F6; --m:#94A3B8; --acc:#38BDF8; --ok:#22C55E; --warn:#F59E0B; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    html, body { max-width:100%; overflow-x:clip; font-family:'Cairo',sans-serif; background:var(--bg); color:var(--t); font-size:14px; }
+    .num { font-family:'Inter',sans-serif; direction:ltr; unicode-bidi:embed; }
+    header { position:sticky; top:0; z-index:40; background:rgba(11,17,27,.92); backdrop-filter:blur(12px); border-bottom:1px solid var(--b); padding:12px 16px; display:flex; justify-content:space-between; align-items:center; gap:10px; }
+    .wrap { max-width:920px; margin:0 auto; padding:16px 14px 60px; }
+    .hero { background:linear-gradient(135deg,rgba(56,189,248,.16),var(--s)); border:1px solid rgba(56,189,248,.35); border-radius:18px; padding:20px; margin-bottom:14px; }
+    .live-box { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-top:14px; }
+    .stat { background:var(--s2); border:1px solid var(--b); border-radius:12px; padding:12px; text-align:center; }
+    .stat small { display:block; font-size:11.5px; color:var(--m); }
+    .stat strong { display:block; font-size:22px; color:var(--acc); margin-top:2px; }
+    .card { background:var(--s); border:1px solid var(--b); border-radius:16px; padding:18px; margin-bottom:14px; }
+    .g2 { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+    @media(max-width:680px){ .g2 { grid-template-columns:1fr; } .live-box { grid-template-columns:1fr 1fr 1fr; gap:7px; } .stat strong { font-size:18px; } }
+    input, select { width:100%; min-height:44px; padding:10px 12px; border-radius:10px; border:1px solid rgba(255,255,255,.14); background:var(--s2); color:var(--t); font-family:inherit; margin-bottom:10px; }
+    .btn { padding:10px 15px; border-radius:11px; border:none; font-family:inherit; font-weight:700; cursor:pointer; font-size:13.5px; display:inline-flex; align-items:center; justify-content:center; gap:6px; }
+    .btn-acc { background:var(--acc); color:#07131E; width:100%; }
+    .btn-ghost { background:var(--s2); color:var(--t); border:1px solid var(--b); }
+    .btn-ok { background:var(--ok); color:#052010; }
+    .btn-warn { background:rgba(245,158,11,.18); color:#FCD34D; border:1px solid rgba(245,158,11,.4); }
+    .q-item { display:flex; justify-content:space-between; align-items:center; gap:8px; padding:11px 13px; border-radius:11px; background:var(--s2); border:1px solid var(--b); margin-bottom:8px; }
+    .q-item.now { border-color:var(--ok); background:rgba(34,197,94,.12); }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <strong style="font-size:16px;color:var(--acc)">عيادة د. شريف النجار</strong>
+      <div style="font-size:11px;color:var(--m)">FOX Clinic Queue • حجز ومتابعة الدور لايف</div>
+    </div>
+    <button class="btn btn-ghost" style="padding:7px 11px;font-size:12px" id="modeBtn" onclick="toggleStaff()">وضع السكرتارية</button>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div style="font-size:12px;color:var(--ok);font-weight:700">● العيادة مفتوحة الآن — تحديث حي لحظة بلحظة</div>
+      <h1 style="font-size:21px;margin:4px 0">اعرف دورك من بيتك بدون انتظار ساعات في العيادة</h1>
+      <div class="live-box">
+        <div class="stat"><small>الرقم داخل الكشف الآن</small><strong class="num" id="nowNum">#12</strong></div>
+        <div class="stat"><small>في الانتظار حالياً</small><strong class="num" style="color:var(--warn)" id="waitCnt">3</strong></div>
+        <div class="stat"><small>الوقت المتوقع لدورك</small><strong class="num" style="color:var(--ok)" id="waitMin">~35 د</strong></div>
+      </div>
+    </section>
+
+    <div class="g2">
+      <div class="card">
+        <h2 style="font-size:17px;margin-bottom:10px">احجز دورك أونلاين الآن</h2>
+        <form id="qForm">
+          <input id="pName" required placeholder="اسم المريض بالكامل *" />
+          <input id="pPhone" class="num" required placeholder="رقم الموبايل / واتساب *" />
+          <select id="pType">
+            <option value="كشف جديد (250 ج.م)">كشف جديد — 250 ج.م</option>
+            <option value="استشارة / متابعة (100 ج.م)">استشارة / متابعة — 100 ج.م</option>
+            <option value="كشف مستعجل VIP (400 ج.م)">كشف مستعجل VIP — 400 ج.م</option>
+          </select>
+          <button class="btn btn-acc" type="submit">تأكيد الحجز واستلام رقم الدور</button>
+        </form>
+        <div id="myTicket" style="display:none;margin-top:12px;padding:14px;border-radius:12px;background:rgba(34,197,94,.12);border:1px solid rgba(34,197,94,.35);text-align:center"></div>
+      </div>
+
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+          <h2 style="font-size:17px">طابور الكشوفات اليوم</h2>
+          <span id="staffCtrl" style="display:none;gap:6px">
+            <button class="btn btn-ok" style="padding:6px 10px;font-size:12px" onclick="nextPatient()">الدور التالي ←</button>
+          </span>
+        </div>
+        <div id="qList"></div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    let staffMode = false;
+    let queue = [
+      { num: 12, name: 'أحمد سعيد', type: 'كشف جديد', status: 'now' },
+      { num: 13, name: 'منى محمود', type: 'استشارة', status: 'waiting' },
+      { num: 14, name: 'كريم عادل', type: 'كشف جديد', status: 'waiting' },
+      { num: 15, name: 'سارة حسن', type: 'كشف مستعجل VIP', status: 'waiting' }
+    ];
+    function render() {
+      const now = queue.find(x => x.status === 'now') || queue[0];
+      const waiting = queue.filter(x => x.status === 'waiting');
+      document.getElementById('nowNum').textContent = now ? '#' + now.num : '—';
+      document.getElementById('waitCnt').textContent = waiting.length;
+      document.getElementById('waitMin').textContent = '~' + (waiting.length * 12) + ' د';
+      document.getElementById('qList').innerHTML = queue.filter(x => x.status !== 'done').map((x, i) => `
+        <div class="q-item ${x.status==='now'?'now':''}">
+          <div><strong class="num" style="color:var(--acc);margin-left:6px">#${x.num}</strong><strong>${x.name}</strong> <span style="font-size:12px;color:var(--m)">• ${x.type}</span></div>
+          <div>${x.status==='now' ? '<span style="color:var(--ok);font-weight:700;font-size:12px">داخل الكشف</span>' : (staffMode ? `<button class="btn btn-warn" style="padding:4px 8px;font-size:11px" onclick="skipP(${x.num})">تخطي</button>` : '<span style="color:var(--m);font-size:12px">في الانتظار</span>')}</div>
+        </div>`).join('');
+    }
+    function toggleStaff() {
+      staffMode = !staffMode;
+      document.getElementById('modeBtn').textContent = staffMode ? 'وضع المريض' : 'وضع السكرتارية';
+      document.getElementById('staffCtrl').style.display = staffMode ? 'inline-flex' : 'none';
+      render();
+    }
+    function nextPatient() {
+      const idx = queue.findIndex(x => x.status === 'now');
+      if (idx >= 0) queue[idx].status = 'done';
+      const nxt = queue.find(x => x.status === 'waiting');
+      if (nxt) nxt.status = 'now';
+      render();
+    }
+    function skipP(num) {
+      const it = queue.find(x => x.num === num);
+      if (it) it.status = 'done';
+      render();
+    }
+    document.getElementById('qForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const nextNum = (queue[queue.length - 1]?.num || 12) + 1;
+      const ahead = queue.filter(x => x.status !== 'done').length;
+      queue.push({ num: nextNum, name: pName.value.trim(), type: pType.value, status: 'waiting' });
+      const box = document.getElementById('myTicket');
+      box.style.display = 'block';
+      box.innerHTML = `<div style="font-size:13px;color:var(--ok);font-weight:700">تم حجز دورك بنجاح!</div><div class="num" style="font-size:28px;font-weight:800;color:#fff;margin:4px 0">#${nextNum}</div><div style="font-size:12.5px;color:var(--m)">قدامك الآن ${ahead} كشوفات (~${ahead*12} دقيقة)</div>`;
+      e.target.reset();
+      render();
+    });
+    render();
+  </script>
+</body>
+</html>
