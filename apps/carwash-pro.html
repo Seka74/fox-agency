@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>FOX CarWash Pro — حجز ومتابعة حالة عربيتك لايف</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root { --bg:#0B1211; --s:#131E1C; --s2:#1B2B28; --b:rgba(255,255,255,.09); --t:#ECFDF5; --m:#94A3B8; --acc:#10B981; --gold:#FBBF24; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    html, body { max-width:100%; overflow-x:clip; font-family:'Cairo',sans-serif; background:var(--bg); color:var(--t); font-size:14px; }
+    .num { font-family:'Inter',sans-serif; direction:ltr; unicode-bidi:embed; }
+    header { position:sticky; top:0; z-index:40; background:rgba(11,18,17,.92); backdrop-filter:blur(12px); border-bottom:1px solid var(--b); padding:12px 16px; display:flex; justify-content:space-between; align-items:center; }
+    .wrap { max-width:920px; margin:0 auto; padding:16px 14px 60px; }
+    .hero { background:linear-gradient(135deg,rgba(16,185,129,.18),var(--s)); border:1px solid rgba(16,185,129,.35); border-radius:18px; padding:20px; margin-bottom:14px; }
+    .g2 { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+    @media(max-width:680px){ .g2 { grid-template-columns:1fr; } }
+    .card { background:var(--s); border:1px solid var(--b); border-radius:16px; padding:18px; margin-bottom:14px; }
+    .steps { display:grid; grid-template-columns:repeat(4,1fr); gap:6px; margin:14px 0; text-align:center; font-size:11.5px; }
+    .step { padding:10px 4px; border-radius:10px; background:var(--s2); border:1px solid var(--b); color:var(--m); font-weight:700; }
+    .step.on { background:rgba(16,185,129,.18); border-color:var(--acc); color:#6EE7B7; }
+    input, select { width:100%; min-height:44px; padding:10px 12px; border-radius:10px; border:1px solid rgba(255,255,255,.14); background:var(--s2); color:var(--t); font-family:inherit; margin-bottom:10px; }
+    .btn { width:100%; padding:11px; border-radius:11px; border:none; background:var(--acc); color:#042016; font-family:inherit; font-weight:800; cursor:pointer; }
+  </style>
+</head>
+<body>
+  <header>
+    <div><strong style="color:var(--acc);font-size:16px">مغسلة Turbo CarCare VIP</strong><div style="font-size:11px;color:var(--m)">FOX CarWash Pro • متابعة حالة السيارة لايف</div></div>
+    <button class="btn" style="width:auto;padding:6px 12px;font-size:12px" onclick="advanceStage()">تحديث المرحلة (إدارة)</button>
+  </header>
+  <main class="wrap">
+    <section class="hero">
+      <h1 style="font-size:20px;margin-bottom:4px">تابع حالة عربيتك لحظة بلحظة من موبايلك</h1>
+      <p style="font-size:13px;color:var(--m)">أول ما عربيتك تجهز بتوصلك رسالة فورية — والغسلة السادسة مجاناً بكارت الولاء!</p>
+      <div class="steps" id="stageRow">
+        <div class="step on">1. في الانتظار</div>
+        <div class="step on">2. تحت الغسيل</div>
+        <div class="step">3. تجفيف وتلميع</div>
+        <div class="step">4. جاهزة للاستلام</div>
+      </div>
+    </section>
+    <div class="g2">
+      <div class="card">
+        <h2 style="font-size:16.5px;margin-bottom:10px">احجز ميعاد غسيل أو بوليش</h2>
+        <form id="cwForm">
+          <select id="cwSvc">
+            <option>غسيل كامل داخلي وخارجي — 150 ج.م</option>
+            <option>غسيل فوم + شمع حماية — 250 ج.م</option>
+            <option>تنظيف صالون بالبخار — 600 ج.م</option>
+            <option>بوليش ونانو سيراميك VIP — 3,500 ج.م</option>
+          </select>
+          <input id="cwCar" required placeholder="نوع العربية ورقم اللوحة (مثال: كيا سيراتو أ ب ج 123) *" />
+          <input id="cwPhone" class="num" required placeholder="رقم الواتساب لإشعار الجاهزية *" />
+          <button class="btn" type="submit">تأكيد الحجز ومتابعة العربية</button>
+        </form>
+        <div id="cwOut" style="display:none;margin-top:12px;padding:12px;border-radius:10px;background:rgba(16,185,129,.14);border:1px solid var(--acc);font-size:13px"></div>
+      </div>
+      <div class="card">
+        <h2 style="font-size:16.5px;color:var(--gold);margin-bottom:8px">كارت الولاء (الغسلة السادسة مجاناً!)</h2>
+        <p style="font-size:13px;color:var(--m);line-height:1.7">مع كل غسلة في المركز بيتضافلك ختم تلقائي على رقم موبايلك — وبعد 5 غسلات بتاخد الغسلة السادسة مجاناً بالكامل!</p>
+      </div>
+    </div>
+  </main>
+  <script>
+    let stage = 2;
+    function advanceStage() {
+      stage = stage >= 4 ? 1 : stage + 1;
+      document.querySelectorAll('#stageRow .step').forEach((el, i) => el.classList.toggle('on', i < stage));
+    }
+    document.getElementById('cwForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const o = document.getElementById('cwOut');
+      o.style.display = 'block';
+      o.innerHTML = `<strong>تم تسجيل حجز عربيتك (${cwCar.value})!</strong><br/>الخدمة: ${cwSvc.value}<br/>هتبعتلك رسالة أول ما العربية توصل مرحلة «جاهزة للاستلام».`;
+    });
+  </script>
+</body>
+</html>
