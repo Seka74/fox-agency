@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>FOX Menu QR — المنيو الرقمي الذكي والطلب المباشر</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root { --bg:#120E0B; --s:#1C1612; --s2:#271F19; --b:rgba(255,255,255,.09); --t:#FEF3C7; --m:#B8A89A; --acc:#F59E0B; --ok:#22C55E; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    html, body { max-width:100%; overflow-x:clip; font-family:'Cairo',sans-serif; background:var(--bg); color:var(--t); font-size:14px; padding-bottom:84px; }
+    .num { font-family:'Inter',sans-serif; direction:ltr; unicode-bidi:embed; }
+    header { position:sticky; top:0; z-index:40; background:rgba(18,14,11,.94); backdrop-filter:blur(12px); border-bottom:1px solid var(--b); padding:12px 16px; display:flex; justify-content:space-between; align-items:center; }
+    .wrap { max-width:860px; margin:0 auto; padding:16px 14px; }
+    .cats { display:flex; gap:7px; overflow-x:auto; margin-bottom:14px; scrollbar-width:none; }
+    .cat { padding:7px 14px; border-radius:999px; border:1px solid var(--b); background:var(--s); color:var(--m); font-family:inherit; font-weight:700; cursor:pointer; white-space:nowrap; }
+    .cat.on { background:var(--acc); color:#120E0B; border-color:var(--acc); }
+    .item { display:flex; justify-content:space-between; align-items:center; gap:12px; background:var(--s); border:1px solid var(--b); border-radius:14px; padding:14px; margin-bottom:10px; }
+    .add-btn { padding:7px 14px; border-radius:10px; border:none; background:var(--acc); color:#120E0B; font-family:inherit; font-weight:800; cursor:pointer; }
+    .cart-bar { position:fixed; bottom:12px; left:14px; right:14px; max-width:832px; margin:0 auto; background:#22C55E; color:#042010; border-radius:14px; padding:12px 16px; display:none; justify-content:space-between; align-items:center; font-weight:800; box-shadow:0 14px 32px rgba(0,0,0,.5); cursor:pointer; }
+  </style>
+</head>
+<body>
+  <header>
+    <div><strong style="color:var(--acc);font-size:16px">روست كافيه — Roast Menu</strong><div style="font-size:11px;color:var(--m)">FOX Menu QR • اطلب من ترابيزتك فوراً</div></div>
+    <span style="background:rgba(245,158,11,.16);color:#FCD34D;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:700">ترابيزة #4</span>
+  </header>
+  <main class="wrap">
+    <div class="cats">
+      <button class="cat on" onclick="setCat('all',this)">الكل</button>
+      <button class="cat" onclick="setCat('coffee',this)">قهوة ومشروبات</button>
+      <button class="cat" onclick="setCat('food',this)">ساندوتشات وحلو</button>
+    </div>
+    <div id="menuList"></div>
+  </main>
+  <div class="cart-bar" id="cartBar" onclick="sendOrder()">
+    <span id="cartTxt">0 أصناف — إرسال الطلب للكاشير</span>
+    <span class="num" id="cartTot">0 ج.م</span>
+  </div>
+  <script>
+    const MENU = [
+      { id:1, cat:'coffee', n:'سبانيش لاتيه مثلج (Iced Spanish Latte)', d:'إسبريسو مختص + حليب مكثف', p:85 },
+      { id:2, cat:'coffee', n:'كابتشينو إيطالي (Cappuccino)', d:'تحميص متوسط + فوم ناعم', p:65 },
+      { id:3, cat:'coffee', n:'ماتشا لاتيه بارد (Iced Matcha)', d:'ماتشا ياباني أصلي + فانيليا', p:95 },
+      { id:4, cat:'food', n:'مولتن كيك شوكولاتة + آيس كريم', d:'ساخن طازج مع بولة فانيليا', p:110 },
+      { id:5, cat:'food', n:'كلوب ساندوتش دجاج مدخن', d:'يقدم مع بطاطس مقرمشة', p:145 }
+    ];
+    let cat = 'all', cart = {};
+    function setCat(c, btn) { cat = c; document.querySelectorAll('.cat').forEach(b=>b.classList.remove('on')); btn.classList.add('on'); draw(); }
+    function add(id) { cart[id] = (cart[id] || 0) + 1; draw(); }
+    function draw() {
+      const list = MENU.filter(x => cat === 'all' || x.cat === cat);
+      document.getElementById('menuList').innerHTML = list.map(x => `
+        <div class="item">
+          <div><strong style="display:block;font-size:15px">${x.n}</strong><span style="font-size:12px;color:var(--m)">${x.d}</span><div class="num" style="color:var(--acc);font-weight:800;margin-top:4px">${x.p} ج.م</div></div>
+          <button class="add-btn" onclick="add(${x.id})">${cart[x.id] ? `+ (${cart[x.id]})` : '+ إضافة'}</button>
+        </div>`).join('');
+      let cnt = 0, tot = 0;
+      for (const [id, q] of Object.entries(cart)) { const m = MENU.find(x => x.id == id); if (m) { cnt += q; tot += m.p * q; } }
+      const bar = document.getElementById('cartBar');
+      bar.style.display = cnt ? 'flex' : 'none';
+      document.getElementById('cartTxt').textContent = `${cnt} أصناف — اضغط لإرسال الطلب للترابيزة #4`;
+      document.getElementById('cartTot').textContent = tot + ' ج.م';
+    }
+    function sendOrder() {
+      alert('تم إرسال طلبك فوراً للكاشير والمطبخ للترابيزة #4! (في النسخة المفعّلة يصل مباشرة لنظام FOX Cafe والواتساب)');
+      cart = {}; draw();
+    }
+    draw();
+  </script>
+</body>
+</html>
