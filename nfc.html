@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0D0F12" />
+  <title>FOX Smart NFC — البطاقة الرقمية الذكية ودرع التقييمات</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root { --bg:#0D0F12; --s:#15181E; --s2:#1C2028; --b:rgba(255,255,255,.09); --t:#F3F4F6; --m:#9CA3AF; --g:#C6A46C; --g2:#DEC18F; --ok:#22C55E; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { font-family:'Cairo',sans-serif; background:radial-gradient(circle at 50% 0%, rgba(198,164,108,.18), transparent 48%), var(--bg); color:var(--t); min-height:100vh; padding:22px 16px 56px; }
+    .num { font-family:'Inter',sans-serif; direction:ltr; unicode-bidi:embed; }
+    .phone { max-width:440px; margin:0 auto; }
+    .card { background:var(--s); border:1px solid var(--b); border-radius:22px; overflow:hidden; box-shadow:0 24px 60px rgba(0,0,0,.55); margin-bottom:14px; }
+    .cover { height:128px; background:linear-gradient(135deg, #1E1B16, #0D0F12 75%); position:relative; border-bottom:1px solid rgba(198,164,108,.28); }
+    .nfc-badge { position:absolute; top:14px; left:14px; background:rgba(198,164,108,.16); border:1px solid rgba(198,164,108,.45); color:var(--g2); padding:4px 11px; border-radius:999px; font-size:11px; font-weight:700; }
+    .ava { width:88px; height:88px; border-radius:22px; background:#15181E; border:2.5px solid var(--g); margin:-44px auto 10px; position:relative; z-index:2; display:flex; align-items:center; justify-content:center; font-size:32px; font-weight:800; color:var(--g2); box-shadow:0 12px 26px rgba(0,0,0,.6); overflow:hidden; }
+    .ava img { width:100%; height:100%; object-fit:cover; }
+    .body { padding:0 20px 22px; text-align:center; }
+    h1 { font-size:21px; font-weight:800; color:#fff; }
+    .role { font-size:13px; color:var(--g2); font-weight:600; margin-top:2px; }
+    .bio { font-size:13px; color:var(--m); margin:10px 0 16px; line-height:1.65; }
+    .primary-row { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:14px; }
+    .btn { display:inline-flex; align-items:center; justify-content:center; gap:7px; padding:11px 14px; border-radius:12px; font-family:inherit; font-size:13.5px; font-weight:700; text-decoration:none; border:1px solid transparent; cursor:pointer; width:100%; }
+    .btn-gold { background:var(--g); color:#0D0F12; }
+    .btn-wa { background:#16A34A; color:#fff; }
+    .btn-ghost { background:var(--s2); color:var(--t); border-color:var(--b); }
+    .link-btn { display:flex; align-items:center; justify-content:space-between; padding:12px 15px; border-radius:13px; background:var(--s2); border:1px solid var(--b); color:var(--t); text-decoration:none; margin-bottom:8px; font-weight:700; font-size:13.5px; transition:border-color .15s; }
+    .link-btn:hover { border-color:var(--g); }
+    /* Smart Review Shield */
+    .shield { padding:18px 20px; text-align:center; }
+    .stars { display:flex; justify-content:center; gap:8px; margin:12px 0; direction:ltr; }
+    .star { font-size:32px; background:none; border:none; color:#374151; cursor:pointer; transition:transform .15s, color .15s; }
+    .star.on { color:#FBBF24; transform:scale(1.12); }
+    textarea, input { width:100%; padding:10px 12px; border-radius:11px; border:1px solid rgba(255,255,255,.14); background:var(--s2); color:var(--t); font-family:inherit; font-size:13.5px; margin-bottom:8px; }
+    .foot { text-align:center; font-size:11.5px; color:var(--m); margin-top:14px; }
+    .foot a { color:var(--g2); text-decoration:none; font-weight:700; }
+  </style>
+</head>
+<body>
+  <div class="phone">
+    <div class="card">
+      <div class="cover">
+        <span class="nfc-badge">FOX SMART NFC • TAP & CONNECT</span>
+      </div>
+      <div class="ava" id="uAva"><img src="./assets/fox-logo.jpg" onerror="this.style.display='none'" alt="Logo" /></div>
+      <div class="body">
+        <h1 id="uName">م / السيد علام</h1>
+        <div class="role" id="uRole">مؤسس FOX Agency & FOX Systems</div>
+        <p class="bio" id="uBio">أنظمة إدارة أوفلاين، متاجر إلكترونية، تطبيقات حجز وولاء، بوتات ذكاء اصطناعي، وحلول NFC الذكية في مصر والخليج.</p>
+
+        <div class="primary-row">
+          <button class="btn btn-gold" onclick="saveVCard()">حفظ جهة الاتصال</button>
+          <a class="btn btn-wa" id="uWa" target="_blank" href="https://wa.me/201558565832">واتساب مباشر</a>
+        </div>
+
+        <div id="uLinks"></div>
+      </div>
+    </div>
+
+    <!-- Smart Google Review Shield (For NFC Review Stands!) -->
+    <div class="card shield">
+      <div style="font-size:11.5px;color:var(--g2);font-weight:700">SMART REVIEW SHIELD • تقييم تجربتك معنا</div>
+      <h3 style="font-size:16px;margin-top:4px">إيه تقييمك لخدمتنا النهارده؟</h3>
+      <div class="stars" id="starsBox">
+        <button class="star" onclick="pickStar(1)">★</button>
+        <button class="star" onclick="pickStar(2)">★</button>
+        <button class="star" onclick="pickStar(3)">★</button>
+        <button class="star" onclick="pickStar(4)">★</button>
+        <button class="star" onclick="pickStar(5)">★</button>
+      </div>
+      <div id="revGood" style="display:none">
+        <p style="font-size:13px;color:var(--ok);font-weight:700;margin-bottom:10px">شكراً جزيلاً! يسعدنا تشارك تقييمك على خرائط Google في ثانية:</p>
+        <a id="gMapsGo" target="_blank" class="btn btn-gold" href="https://maps.google.com">فتح تقييم Google Maps الآن ★</a>
+      </div>
+      <form id="revPriv" style="display:none;text-align:right" onsubmit="sendPrivateFeedback(event)">
+        <p style="font-size:12.5px;color:var(--m);margin-bottom:8px">نعتذر عن أي تقصير! اكتب ملاحظتك وهتوصل للإدارة فوراً لحلها:</p>
+        <input id="fbPhone" placeholder="رقم موبايلك (اختياري للتواصل)" />
+        <textarea id="fbTxt" rows="3" required placeholder="اكتب ملاحظتك هنا..."></textarea>
+        <button class="btn btn-ghost" type="submit">إرسال الملاحظة للإدارة مباشرة</button>
+      </form>
+      <div id="revDone" style="display:none;color:var(--ok);font-weight:700;font-size:13px">تم استلام ملاحظتك بنجاح — شكراً لمساعدتنا نتحسن!</div>
+    </div>
+
+    <div class="foot">
+      بطاقة ذكية من <a href="./index.html">FOX Agency Smart NFC</a> • اطلب كارتك أو استاندك: <span class="num">01558565832</span>
+    </div>
+  </div>
+
+  <script>
+    const FB = 'https://firestore.googleapis.com/v1/projects/fox-systems-store/databases/(default)/documents';
+    const DEFAULT_PROFILE = {
+      slug: 'elsayed-allam',
+      name: 'م / السيد علام',
+      role: 'مؤسس FOX Agency & FOX Systems',
+      bio: 'أنظمة إدارة أوفلاين مدى الحياة، متاجر إلكترونية، تطبيقات حجز وولاء، بوتات ذكاء اصطناعي، وحلول NFC الذكية.',
+      phone: '201558565832',
+      email: 'fox.agency.eg@gmail.com',
+      maps_url: 'https://maps.google.com/?q=Cairo+Egypt',
+      links: [
+        { label: 'الموقع الرسمي — FOX Agency', url: 'https://seka74.github.io/fox-agency/' },
+        { label: 'متجر الـ 20 سيستم أوفلاين — FOX Systems', url: 'https://seka74.github.io/fox-systems/' },
+        { label: 'تطبيق حجز صالونات الحلاقة — FOX Barber Pro', url: 'https://seka74.github.io/fox-barber-club/' },
+        { label: 'بوابة الخدمات الإلكترونية — FOX Online', url: 'https://seka74.github.io/fox-online/' }
+      ]
+    };
+
+    let PROFILE = DEFAULT_PROFILE;
+    const slug = (new URLSearchParams(location.search).get('u') || '').trim().toLowerCase();
+
+    async function load() {
+      if (slug) {
+        try {
+          const r = await fetch(`${FB}/fox_nfc_profiles/${encodeURIComponent(slug)}`, { cache: 'no-store' });
+          if (r.ok) {
+            const j = await r.json();
+            if (j.fields?.payload?.stringValue) PROFILE = { ...DEFAULT_PROFILE, ...JSON.parse(j.fields.payload.stringValue) };
+          }
+        } catch {}
+      }
+      document.title = `${PROFILE.name} — FOX Smart NFC`;
+      document.getElementById('uName').textContent = PROFILE.name;
+      document.getElementById('uRole').textContent = PROFILE.role || '';
+      document.getElementById('uBio').textContent = PROFILE.bio || '';
+      document.getElementById('uWa').href = `https://wa.me/${PROFILE.phone}`;
+      document.getElementById('gMapsGo').href = PROFILE.maps_url || 'https://maps.google.com';
+      if (slug) document.getElementById('uAva').textContent = PROFILE.name.trim().charAt(0);
+      document.getElementById('uLinks').innerHTML = (PROFILE.links || []).map(l =>
+        `<a class="link-btn" target="_blank" href="${l.url}"><span>${l.label}</span><span style="color:var(--g2)">←</span></a>`
+      ).join('');
+    }
+
+    function saveVCard() {
+      const vcf = `BEGIN:VCARD\nVERSION:3.0\nFN:${PROFILE.name}\nTITLE:${PROFILE.role || ''}\nTEL;TYPE=CELL:+${PROFILE.phone}\nEMAIL:${PROFILE.email || ''}\nURL:${location.href}\nEND:VCARD`;
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([vcf], { type: 'text/vcard' }));
+      a.download = `${PROFILE.slug || 'contact'}.vcf`;
+      a.click();
+    }
+
+    function pickStar(n) {
+      document.querySelectorAll('.star').forEach((s, i) => s.classList.toggle('on', i < n));
+      document.getElementById('revDone').style.display = 'none';
+      if (n >= 4) {
+        document.getElementById('revGood').style.display = 'block';
+        document.getElementById('revPriv').style.display = 'none';
+      } else {
+        document.getElementById('revGood').style.display = 'none';
+        document.getElementById('revPriv').style.display = 'block';
+      }
+    }
+
+    async function sendPrivateFeedback(e) {
+      e.preventDefault();
+      const id = 'FB-' + Date.now();
+      const doc = { id, profile: PROFILE.slug, phone: fbPhone.value.trim(), text: fbTxt.value.trim(), created_at: new Date().toISOString() };
+      try {
+        await fetch(`${FB}/fox_nfc_feedback/${id}`, {
+          method: 'PATCH', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ fields: { id: { stringValue: id }, payload: { stringValue: JSON.stringify(doc) } } })
+        });
+      } catch {}
+      document.getElementById('revPriv').style.display = 'none';
+      document.getElementById('revDone').style.display = 'block';
+    }
+
+    load();
+  </script>
+</body>
+</html>
