@@ -46,7 +46,36 @@
       --shadow: 0 10px 30px rgba(0,0,0,.42);
     }
     * { box-sizing: border-box; margin: 0; padding: 0; scrollbar-width: thin; scrollbar-color: var(--border-strong) var(--bg); }
+    html, body { max-width: 100%; overflow-x: clip; }
     body { font-family: 'IBM Plex Sans Arabic', 'Plus Jakarta Sans', system-ui, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; -webkit-font-smoothing: antialiased; }
+    input, select, textarea { min-width: 0; max-width: 100%; }
+    img { max-width: 100%; }
+    @media (max-width: 768px) {
+      .container { padding: 0 12px !important; }
+      .mp-row1 { gap: 8px !important; padding: 9px 0 !important; }
+      .brand-sub { display: none !important; }
+      .brand-title { font-size: 16px !important; }
+      .mp-actions { margin-right: auto; gap: 5px !important; }
+      .hdr-btn { padding: 6px 9px !important; font-size: 11.5px !important; }
+      .mega-search { order: 3; width: 100% !important; min-width: 0 !important; flex: 1 0 100% !important; }
+      .mega-search select { display: none !important; }
+      .mega-search input { padding: 9px 11px !important; font-size: 13px !important; width: 100%; }
+      .mp-subnav-inner { scrollbar-width: none; padding: 6px 0 !important; }
+      .mp-subnav-inner::-webkit-scrollbar { display: none; }
+      .carousel { padding: 18px 16px 38px !important; min-height: auto !important; }
+      .slide-img { width: 100% !important; max-width: 280px !important; height: 175px !important; }
+      .slide h1 { font-size: 20px !important; }
+      .slide p { font-size: 13px !important; }
+      .side-promo { padding: 12px 14px !important; }
+      .side-promo img { width: 74px !important; height: 70px !important; }
+      .trust-bar { grid-template-columns: 1fr 1fr !important; gap: 8px !important; }
+      .trust-pill { padding: 10px !important; gap: 8px !important; }
+      .mp-layout { grid-template-columns: 1fr !important; }
+      .filter-panel { display: none; }
+      .svc-grid { grid-template-columns: 1fr !important; gap: 12px !important; }
+      .roi-grid { grid-template-columns: 1fr !important; }
+      .ba-grid { grid-template-columns: 1fr !important; }
+    }
     h1, h2, h3, h4, .brand-title { font-family: 'Alexandria', 'Plus Jakarta Sans', sans-serif; letter-spacing: -0.015em; }
     .num { font-family: 'Plus Jakarta Sans', monospace; font-variant-numeric: tabular-nums; direction: ltr; unicode-bidi: embed; }
     .ic { width: 16px; height: 16px; display: inline-block; vertical-align: middle; flex-shrink: 0; }
@@ -385,6 +414,58 @@
       </div>
     </section>
 
+    <!-- ===== FOX SMART NFC + BUNDLE & ROI CALCULATOR + BEFORE VS AFTER ===== -->
+    <section id="nfcSec" style="margin:28px 0;background:linear-gradient(135deg,rgba(198,164,108,.12),var(--surface));border:1px solid rgba(198,164,108,.38);border-radius:18px;padding:24px 20px">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;margin-bottom:16px">
+        <div>
+          <span style="display:inline-block;padding:4px 12px;border-radius:999px;background:rgba(198,164,108,.18);color:#DEC18F;font-size:11.5px;font-weight:700;margin-bottom:6px">NEW • FOX SMART NFC</span>
+          <h2 style="font-size:clamp(20px,2.5vw,26px)">منتجات الـ NFC الذكية (كروت • استاندات تقييم جوجل • ميداليات)</h2>
+          <p style="font-size:13.5px;color:var(--muted);margin-top:4px">لمسة واحدة على أي موبايل تفتح بروفايلك أو المنيو أو تقييم جوجل 5 نجوم مع درع حماية ضد التقييمات السلبية!</p>
+        </div>
+        <a class="btn btn-wa" href="./nfc.html" target="_blank" style="background:#C6A46C;color:#0D0F12">جرّب البطاقة الرقمية + درع التقييمات لايف</a>
+      </div>
+      <div class="trust-bar" style="margin:0">
+        <div class="trust-pill"><div><strong>الكارت الشخصي الذكي NFC</strong><span>باسمك واللوجو + صفحة رقمية + حفظ الرقم بضغطة — <b class="num" style="color:#DEC18F">250 ج.م</b></span></div></div>
+        <div class="trust-pill"><div><strong>استاند تقييم Google الذكي</strong><span>يرفع تقييمك 5 نجوم + فلتر شكاوى خاص — <b class="num" style="color:#DEC18F">450 ج.م</b></span></div></div>
+        <div class="trust-pill"><div><strong>استاند المنيو / الحجز NFC</strong><span>يفتح تطبيق الحجز أو المنيو بلمسة موبايل — <b class="num" style="color:#DEC18F">450 ج.م</b></span></div></div>
+        <div class="trust-pill"><div><strong>ميدالية / ستيكر NFC للبراندات</strong><span>لمسة واحدة على الموبايل أو العربية — <b class="num" style="color:#DEC18F">180 ج.م</b></span></div></div>
+      </div>
+    </section>
+
+    <section id="roiSec" style="margin:24px 0;background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:24px 20px">
+      <div class="roi-grid" style="display:grid;grid-template-columns:1.1fr 1fr;gap:20px;align-items:start">
+        <div>
+          <h2 style="font-size:20px;margin-bottom:6px">احسب باقتك الخاصة (Build Your Bundle)</h2>
+          <p style="font-size:13px;color:var(--muted);margin-bottom:14px">اختار الخدمات اللي محتاجها وهتحصل على خصم باقة فوري 10% لو اخترت خدمتين أو أكتر:</p>
+          <div id="bundleChecks" style="display:grid;gap:8px">
+            <label style="display:flex;justify-content:space-between;padding:10px 12px;border-radius:10px;background:var(--surface-2);cursor:pointer"><span><input type="checkbox" value="5000" data-n="تطبيق حجز وولاء سنوي (Barber / Clinic / Beauty / CarWash / Menu)" onchange="calcBundle()" /> تطبيق حجز وولاء سنوي (شهرين هدية)</span><b class="num">5,000 ج.م</b></label>
+            <label style="display:flex;justify-content:space-between;padding:10px 12px;border-radius:10px;background:var(--surface-2);cursor:pointer"><span><input type="checkbox" value="7500" data-n="متجر إلكتروني احترافي مربوط بالكاشير" onchange="calcBundle()" /> متجر إلكتروني بمستوى أمازون ونون</span><b class="num">7,500 ج.م</b></label>
+            <label style="display:flex;justify-content:space-between;padding:10px 12px;border-radius:10px;background:var(--surface-2);cursor:pointer"><span><input type="checkbox" value="3000" data-n="بوت ذكاء اصطناعي 24/7" onchange="calcBundle()" /> بوت ذكاء اصطناعي للرد التلقائي 24/7</span><b class="num">3,000 ج.م</b></label>
+            <label style="display:flex;justify-content:space-between;padding:10px 12px;border-radius:10px;background:var(--surface-2);cursor:pointer"><span><input type="checkbox" value="3500" data-n="صفحة هبوط / موقع تعريفي" onchange="calcBundle()" /> موقع تعريفي / صفحة هبوط للشركات</span><b class="num">3,500 ج.م</b></label>
+            <label style="display:flex;justify-content:space-between;padding:10px 12px;border-radius:10px;background:var(--surface-2);cursor:pointer"><span><input type="checkbox" value="450" data-n="استاند NFC ذكي للتقييمات" onchange="calcBundle()" /> استاند NFC ذكي للتقييمات / الحجز</span><b class="num">450 ج.م</b></label>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-top:14px;padding:12px 14px;border-radius:12px;background:rgba(249,115,22,.12);border:1px solid rgba(249,115,22,.35)">
+            <div><div style="font-size:12px;color:var(--muted)">الإجمالي بعد خصم الباقة:</div><strong class="num" id="bndTotal" style="font-size:22px;color:#FDBA74">0 ج.م</strong></div>
+            <button class="btn btn-wa" type="button" onclick="sendBundleWa()">اطلب هذه الباقة الآن</button>
+          </div>
+        </div>
+        <div style="background:var(--surface-2);border:1px solid var(--border);border-radius:14px;padding:18px">
+          <h3 style="font-size:17px;margin-bottom:8px;color:#FDBA74">مقارنة سريعة: قبل FOX vs بعد FOX</h3>
+          <div class="ba-grid" style="display:grid;grid-template-columns:1fr 1fr;gap:10px;font-size:12.5px;margin-bottom:14px">
+            <div style="background:rgba(239,68,68,.09);border:1px solid rgba(239,68,68,.28);border-radius:10px;padding:10px">
+              <strong style="color:#F87171;display:block;margin-bottom:4px">قبل FOX</strong>
+              • زباين بتمشي من الزحمة<br/>• رسائل بتضيع بالليل<br/>• عجز في المخزون والدرج<br/>• اشتراكات شهرية غالية
+            </div>
+            <div style="background:rgba(16,185,129,.1);border:1px solid rgba(16,185,129,.3);border-radius:10px;padding:10px">
+              <strong style="color:#34D399;display:block;margin-bottom:4px">بعد FOX Agency</strong>
+              • حجز أونلاين + ولاء VIP<br/>• بوت ذكي يبيع 24 ساعة<br/>• ربط لحظي مع الكاشير<br/>• تقييمات 5 نجوم بالـ NFC
+            </div>
+          </div>
+          <a class="btn btn-wa" style="width:100%" target="_blank" href="https://wa.me/201558565832?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20FOX%20Agency%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%AD%D8%AC%D8%B2%20%D9%85%D9%83%D8%A7%D9%84%D9%85%D8%A9%20%D9%85%D8%B9%D8%A7%D9%8A%D9%86%D8%A9%2010%20%D8%AF%D9%82%D8%A7%D9%8A%D9%82%20%D9%84%D9%85%D8%B4%D8%B1%D9%88%D8%B9%D9%8A">احجز مكالمة معاينة 10 دقايق مجاناً</a>
+        </div>
+      </div>
+    </section>
+
   </main>
 
   <footer>
@@ -471,12 +552,52 @@
         portalUrl: 'https://seka74.github.io/fox-landing-demo/', portalText: 'ادخل لديمو اللاندينج'
       },
       {
-        id: 'svc-barber-club', cat: 'portal', catName: 'تطبيق حجز الصالونات والولاء', accent: '#C6A46C',
-        badge: 'تطبيق PWA • اشتراك شهري أو سنوي', price: 500, priceLabel: '500 ج.م / شهر أو 5,000 / سنة',
+        id: 'svc-barber-club', cat: 'portal', catName: 'تطبيقات الحجز والولاء (PWA)', accent: '#C6A46C',
+        badge: 'تطبيق PWA • 500 ج.م/شهر', price: 500, priceLabel: '500 ج.م / شهر أو 5,000 / سنة',
         img: './assets/services/watch-promo.jpg',
-        title: 'تطبيق FOX Barber Pro (حجز مواعيد + كارت ولاء VIP)',
-        desc: 'لصالونات الحلاقة: تطبيق بيتثبت على الموبايل، حجز 30 يوم قدام، متابعة الكراسي لحظياً، تخطي Skip ذكي، كارت ولاء QR، شاشة TV، واستاند للمراية.',
-        portalUrl: 'https://seka74.github.io/fox-barber-club/', portalText: 'ادخل وجرّب التطبيق الحي'
+        title: 'تطبيق FOX Barber Pro لصالونات الحلاقة',
+        desc: 'حجز 30 يوم قدام، متابعة الكراسي لحظياً، تخطي Skip ذكي، كارت ولاء VIP، شاشة TV، واستاند للمراية باسم صالونك.',
+        portalUrl: 'https://seka74.github.io/fox-barber-club/', portalText: 'جرّب FOX Barber Pro'
+      },
+      {
+        id: 'svc-clinic-q', cat: 'portal', catName: 'تطبيقات الحجز والولاء (PWA)', accent: '#38BDF8',
+        badge: 'جديد • للعيادات والمراكز', price: 500, priceLabel: '500 ج.م / شهر أو 5,000 / سنة',
+        img: './assets/services/landing.jpg',
+        title: 'تطبيق FOX Clinic Queue (حجز ومتابعة دور العيادات)',
+        desc: 'المريض يحجز من موبايله ويعرف قدامه كام كشف دلوقتي لايف + شاشة انتظار للتلفزيون وتحكم كامل للسكرتارية والطوارئ.',
+        portalUrl: './apps/clinic-queue.html', portalText: 'جرّب تطبيق العيادات'
+      },
+      {
+        id: 'svc-beauty-pro', cat: 'portal', catName: 'تطبيقات الحجز والولاء (PWA)', accent: '#EC4899',
+        badge: 'جديد • بيوتي سنتر وسبا', price: 500, priceLabel: '500 ج.م / شهر أو 5,000 / سنة',
+        img: './assets/services/marketing.jpg',
+        title: 'تطبيق FOX Beauty Pro (حجز أخصائيات وعرايس + VIP)',
+        desc: 'حجز أونلاين مع الأخصائية المفضلة، باقات تجهيز العرايس بعربون فودافون كاش وإنستاباي، وكارت ولاء VIP للعميلات.',
+        portalUrl: './apps/beauty-pro.html', portalText: 'جرّب تطبيق البيوتي سنتر'
+      },
+      {
+        id: 'svc-carwash-pro', cat: 'portal', catName: 'تطبيقات الحجز والولاء (PWA)', accent: '#10B981',
+        badge: 'جديد • مغاسل السيارات', price: 500, priceLabel: '500 ج.م / شهر أو 5,000 / سنة',
+        img: './assets/services/systems.jpg',
+        title: 'تطبيق FOX CarWash Pro (حجز ومتابعة حالة العربية)',
+        desc: 'العميل يحجز غسيل أو بوليش ويتابع عربيته لحظياً (انتظار → غسيل → تجفيف → جاهزة) مع إشعار واتساب وكارت الغسلة السادسة مجاناً.',
+        portalUrl: './apps/carwash-pro.html', portalText: 'جرّب تطبيق المغاسل'
+      },
+      {
+        id: 'svc-menu-qr', cat: 'portal', catName: 'تطبيقات الحجز والولاء (PWA)', accent: '#F59E0B',
+        badge: 'جديد • كافيهات ومطاعم', price: 500, priceLabel: '500 ج.م / شهر أو 5,000 / سنة',
+        img: './assets/services/ecommerce.jpg',
+        title: 'تطبيق FOX Menu QR (المنيو الرقمي بالطلب المباشر)',
+        desc: 'الزبون يمسح الـ QR أو يلمس استاند NFC على الترابيزة ويطلب من موبايله مباشرة للكاشير مع تعديل الأسعار في ثانية.',
+        portalUrl: './apps/menu-qr.html', portalText: 'جرّب المنيو الذكي'
+      },
+      {
+        id: 'svc-nfc', cat: 'media', catName: 'منتجات NFC الذكية', accent: '#C6A46C',
+        badge: 'كروت + استاندات + ميداليات', price: 250, priceLabel: 'تبدأ من 180 – 450 ج.م',
+        img: './assets/services/hardware.jpg',
+        title: 'منتجات FOX Smart NFC (بطاقات واستاندات تقييم جوجل)',
+        desc: 'بطاقات شخصية ذكية بلمسة واحدة + استاندات تقييم Google 5 نجوم المزودة بدرع حماية ضد التقييمات السلبية + ميداليات NFC.',
+        portalUrl: './nfc.html', portalText: 'جرّب البطاقة والدرع لايف'
       },
       {
         id: 'svc-online', cat: 'portal', catName: 'بوابة الخدمات الإلكترونية', accent: '#38BDF8',
@@ -522,6 +643,22 @@
 
     const state = { cat: 'all', bud: 'all', q: '', sort: 'featured', slide: 0 };
     const $ = id => document.getElementById(id);
+
+    function calcBundle() {
+      const checks = [...document.querySelectorAll('#bundleChecks input:checked')];
+      const sum = checks.reduce((a, c) => a + Number(c.value || 0), 0);
+      const disc = checks.length >= 2 ? Math.round(sum * 0.1) : 0;
+      const fin = sum - disc;
+      const el = document.getElementById('bndTotal');
+      if (el) el.textContent = fin.toLocaleString('en-US') + ' ج.م' + (disc ? ` (وفّرت ${disc.toLocaleString('en-US')} ج.م!)` : '');
+    }
+    function sendBundleWa() {
+      const checks = [...document.querySelectorAll('#bundleChecks input:checked')];
+      if (!checks.length) { alert('اختر خدمة واحدة على الأقل أولاً'); return; }
+      const list = checks.map(c => '• ' + c.dataset.n).join('\n');
+      const tot = document.getElementById('bndTotal').textContent;
+      window.open(`https://wa.me/201558565832?text=${encodeURIComponent(`أهلاً FOX Agency 👋\nجهّزت باقتي الخاصة من الموقع:\n${list}\nالإجمالي التقديري: ${tot}`)}`, '_blank');
+    }
 
     function renderGrid() {
       let list = [...SERVICES];
