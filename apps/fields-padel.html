@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FOX Fields &amp; Padel — نظام حجز ملاعب الكرة والبادل الذكي</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root { --bg:#070D0B; --s:#0F1A16; --s2:#162620; --b:rgba(16,185,129,.18); --t:#F8FAFC; --m:#94A3B8; --g:#10B981; --g2:#34D399; --gold:#F59E0B; --err:#EF4444; --btn-t:#04120D; }
+    body.light { --bg:#F4FAF7; --s:#FFFFFF; --s2:#E8F5EF; --b:#CBE5DA; --t:#0F172A; --m:#475569; --g:#059669; --g2:#047857; --gold:#EA580C; --btn-t:#FFFFFF; }
+    * { box-sizing:border-box; margin:0; padding:0; scrollbar-width:thin; scrollbar-color:var(--g) var(--bg); }
+    ::-webkit-scrollbar { width:9px; } ::-webkit-scrollbar-track { background:var(--bg); } ::-webkit-scrollbar-thumb { background:linear-gradient(180deg,var(--g),var(--gold)); border-radius:999px; }
+    html, body { max-width:100%; overflow-x:clip; font-family:'Tajawal','Plus Jakarta Sans',sans-serif; background:var(--bg); color:var(--t); line-height:1.65; -webkit-font-smoothing:antialiased; }
+    .num { font-family:'Plus Jakarta Sans',sans-serif; direction:ltr; unicode-bidi:embed; }
+    .wrap { max-width:1120px; margin:0 auto; padding:18px 16px 64px; }
+
+    .top { background:var(--s); border:1px solid var(--b); border-radius:18px; padding:16px 20px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:18px; }
+    .brand { display:flex; align-items:center; gap:10px; font-weight:800; font-size:19px; }
+    .mark { width:38px; height:38px; border-radius:11px; background:var(--g); color:var(--btn-t); display:grid; place-items:center; font-family:'Plus Jakarta Sans',sans-serif; font-weight:800; }
+    .btn { padding:9px 16px; border-radius:999px; border:1px solid transparent; font-family:inherit; font-weight:700; font-size:13px; cursor:pointer; display:inline-flex; align-items:center; gap:6px; text-decoration:none; }
+    .btn-g { background:var(--g); color:var(--btn-t); }
+    .btn-o { background:var(--s2); border-color:var(--b); color:var(--t); }
+    .btn-gold { background:var(--gold); color:#09090B; }
+
+    .hero { background:linear-gradient(135deg,var(--s),var(--s2)); border:1px solid var(--b); border-radius:20px; padding:24px; margin-bottom:18px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px; }
+    .courts { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:12px; margin-bottom:18px; }
+    .ccard { background:var(--s); border:1.5px solid var(--b); border-radius:15px; padding:14px; cursor:pointer; transition:.18s; }
+    .ccard.on { border-color:var(--g); background:var(--s2); }
+    .days { display:flex; gap:8px; overflow-x:auto; padding-bottom:6px; margin-bottom:16px; }
+    .day { padding:8px 14px; border-radius:12px; border:1px solid var(--b); background:var(--s); color:var(--t); font-family:inherit; font-weight:700; font-size:13px; cursor:pointer; white-space:nowrap; }
+    .day.on { background:var(--g); color:var(--btn-t); border-color:var(--g); }
+
+    .slots { display:grid; grid-template-columns:repeat(auto-fill,minmax(135px,1fr)); gap:10px; margin-bottom:20px; }
+    .slot { background:var(--s); border:1.5px solid var(--b); border-radius:12px; padding:12px 10px; text-align:center; cursor:pointer; transition:.15s; }
+    .slot:hover { border-color:var(--g); }
+    .slot.booked { opacity:.45; cursor:not-allowed; border-color:rgba(239,68,68,.4); background:rgba(239,68,68,.08); }
+    .slot.picked { border-color:var(--gold); background:rgba(245,158,11,.15); }
+
+    .card { background:var(--s); border:1px solid var(--b); border-radius:18px; padding:20px; margin-bottom:16px; }
+    .grid2 { display:grid; grid-template-columns:repeat(auto-fit,minmax(270px,1fr)); gap:14px; }
+    .field { margin-bottom:10px; }
+    .field label { display:block; font-size:12.5px; color:var(--m); font-weight:700; margin-bottom:4px; }
+    .field input, .field select { width:100%; padding:10px 12px; border-radius:10px; border:1px solid var(--b); background:var(--bg); color:var(--t); font-family:inherit; font-size:14px; }
+    .split-box { background:var(--s2); border:1px dashed var(--g); border-radius:12px; padding:12px 14px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:14px; font-size:13.5px; }
+    .badge { padding:3px 10px; border-radius:999px; font-size:11.5px; font-weight:700; background:rgba(16,185,129,.16); color:var(--g2); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="top">
+      <div class="brand"><span class="mark">FP</span><span>FOX Fields &amp; Padel <small style="color:var(--m);font-size:12px">حجز ملاعب وبادل</small></span></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn btn-o" onclick="document.body.classList.toggle('light')">تبديل الوضع</button>
+        <button class="btn btn-o" onclick="toggleAdmin()" id="adminBtn">لوحة صاحب الملعب (PIN: 1234)</button>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div>
+        <span class="badge" style="margin-bottom:8px;display:inline-block">تطبيق حجز فوري 24 ساعة — صفر تضارب مواعيد</span>
+        <h1 style="font-size:26px;margin-bottom:6px">احجز ملعب الكورة أو البادل في 15 ثانية</h1>
+        <p style="color:var(--m);font-size:14px">اختار الملعب، اليوم، والساعة الفاضية لايف — وارفع إيصال العربون لتأكيد الحجز فوراً.</p>
+      </div>
+      <div style="text-align:center;background:var(--bg);border:1px solid var(--b);border-radius:14px;padding:12px 18px">
+        <small style="color:var(--m);display:block">اشتراك الملاعب (SaaS)</small>
+        <strong class="num" style="font-size:20px;color:var(--g2)">600 ج.م / شهر</strong>
+        <small style="color:var(--gold);display:block">أو 6,000 ج.م / سنة</small>
+      </div>
+    </section>
+
+    <!-- PLAYER BOOKING VIEW -->
+    <div id="playerView">
+      <h3 style="margin-bottom:10px;font-size:16px">1. اختار الملعب</h3>
+      <div class="courts" id="courtsGrid"></div>
+
+      <h3 style="margin-bottom:10px;font-size:16px">2. اختار اليوم</h3>
+      <div class="days" id="daysBar"></div>
+
+      <h3 style="margin-bottom:10px;font-size:16px">3. اختار الساعة الفاضية (الذروة بعد 6 مساءً)</h3>
+      <div class="slots" id="slotsGrid"></div>
+
+      <div class="card" id="bookCard" style="display:none;border-color:var(--g)">
+        <h3 style="margin-bottom:10px">تأكيد حجز الساعة: <span id="pickedSummary" style="color:var(--g2)"></span></h3>
+        <div class="split-box">
+          <div>حاسبة القطة بين اللاعبين: <input id="pCount" type="number" value="10" min="2" max="22" oninput="updateSplit()" style="width:62px;padding:4px 8px;border-radius:8px;border:1px solid var(--b);background:var(--bg);color:var(--t);text-align:center;font-family:inherit;font-weight:700" /> لاعب</div>
+          <div>نصيب كل لاعب: <strong class="num" style="color:var(--gold);font-size:17px" id="perPlayer">0 ج.م</strong></div>
+        </div>
+        <form onsubmit="confirmBooking(event)">
+          <div class="grid2">
+            <div class="field"><label>اسم الكابتن / الحاجز</label><input id="bName" required placeholder="الاسم بالكامل" /></div>
+            <div class="field"><label>رقم الموبايل (واتساب)</label><input id="bPhone" required placeholder="01xxxxxxxxx" /></div>
+          </div>
+          <div class="grid2">
+            <div class="field">
+              <label>نوع الحجز</label>
+              <select id="bType">
+                <option value="once">حجز مرة واحدة</option>
+                <option value="weekly">حجز أسبوعي ثابت (نفس اليوم والساعة كل أسبوع)</option>
+              </select>
+            </div>
+            <div class="field"><label>صورة إيصال العربون (إنستاباي / فودافون كاش — 100 ج.م)</label><input id="bReceipt" type="file" accept="image/*" /></div>
+          </div>
+          <button class="btn btn-g" style="width:100%;justify-content:center;padding:12px;font-size:15px" type="submit">تأكيد الحجز وقفل الساعة الآن</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- OWNER ADMIN VIEW -->
+    <div id="ownerView" style="display:none">
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:8px">
+          <h3>لوحة إدارة صاحب الملعب</h3>
+          <button class="btn btn-o" onclick="closeAdmin()">رجوع لواجهة اللاعبين</button>
+        </div>
+        <div class="grid2" style="margin-bottom:16px">
+          <div style="background:var(--bg);padding:14px;border-radius:12px;border:1px solid var(--b)"><small style="color:var(--m)">إجمالي الحجوزات النشطة</small><strong class="num" style="font-size:24px;display:block;color:var(--g2)" id="adTotalBooks">0</strong></div>
+          <div style="background:var(--bg);padding:14px;border-radius:12px;border:1px solid var(--b)"><small style="color:var(--m)">إجمالي الإيرادات المحجوزة</small><strong class="num" style="font-size:24px;display:block;color:var(--gold)" id="adTotalRev">0 ج.م</strong></div>
+        </div>
+        <h4 style="margin-bottom:8px">إضافة ملعب جديد</h4>
+        <div class="grid2" style="margin-bottom:14px">
+          <input id="ncName" placeholder="اسم الملعب (مثال: ملعب بادل VIP 2)" style="padding:9px;border-radius:9px;border:1px solid var(--b);background:var(--bg);color:var(--t);font-family:inherit" />
+          <input id="ncPrice" type="number" placeholder="سعر الساعة (ج.م)" style="padding:9px;border-radius:9px;border:1px solid var(--b);background:var(--bg);color:var(--t);font-family:inherit" />
+        </div>
+        <button class="btn btn-g" style="margin-bottom:18px" onclick="addCourt()">+ إضافة الملعب</button>
+        <h4 style="margin-bottom:8px">جدول الحجوزات الواردة</h4>
+        <div id="adBookList"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const FB = 'https://firestore.googleapis.com/v1/projects/fox-systems-store/databases/(default)/documents';
+    const KEY = 'fox_fields_padel_v1';
+    const HOURS = ['04:00 م','05:00 م','06:00 م','07:00 م','08:00 م','09:00 م','10:00 م','11:00 م','12:00 ص','01:00 ص'];
+    const DAYS = Array.from({ length: 7 }, (_, i) => {
+      const d = new Date(Date.now() + i * 86400000);
+      return { key: d.toISOString().slice(0, 10), label: i === 0 ? 'اليوم' : (i === 1 ? 'بكرة' : d.toLocaleDateString('ar-EG', { weekday: 'short', day: 'numeric', month: 'short' })) };
+    });
+
+    function loadSt() {
+      try { const r = localStorage.getItem(KEY); if (r) return JSON.parse(r); } catch (_) {}
+      return {
+        courts: [
+          { id: 'c1', name: 'ملعب خماسي نجيل صناعي 1', type: 'كرة قدم 5×5', offPeak: 250, peak: 350, players: 10 },
+          { id: 'c2', name: 'ملعب سباعي احترافي', type: 'كرة قدم 7×7', offPeak: 350, peak: 450, players: 14 },
+          { id: 'c3', name: 'ملعب بادل بانورامي VIP', type: 'Padel Court', offPeak: 400, peak: 550, players: 4 }
+        ],
+        bookings: []
+      };
+    }
+    function saveSt(s) {
+      localStorage.setItem(KEY, JSON.stringify(s));
+      fetch(`${FB}/fox_fields_padel/main`, { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ fields: { json: { stringValue: JSON.stringify(s) } } }) }).catch(() => {});
+    }
+
+    let ST = loadSt(), curCourt = ST.courts[0].id, curDay = DAYS[0].key, pickedSlot = null;
+
+    function getSlotPrice(court, hIdx) { return hIdx >= 2 ? court.peak : court.offPeak; }
+    function isBooked(cid, day, h) { return ST.bookings.some(b => b.courtId === cid && b.day === day && b.hour === h); }
+
+    function render() {
+      const cObj = ST.courts.find(c => c.id === curCourt) || ST.courts[0];
+      document.getElementById('courtsGrid').innerHTML = ST.courts.map(c => `
+        <div class="ccard ${c.id===curCourt?'on':''}" onclick="curCourt='${c.id}';pickedSlot=null;document.getElementById('bookCard').style.display='none';render()">
+          <small style="color:var(--g2);font-weight:700">${c.type}</small>
+          <strong style="display:block;font-size:15.5px;margin:3px 0">${c.name}</strong>
+          <small class="num" style="color:var(--m)">نهار: ${c.offPeak} ج.م | ذروة: ${c.peak} ج.م</small>
+        </div>
+      `).join('');
+
+      document.getElementById('daysBar').innerHTML = DAYS.map(d =>
+        `<button class="day ${d.key===curDay?'on':''}" onclick="curDay='${d.key}';pickedSlot=null;document.getElementById('bookCard').style.display='none';render()">${d.label}</button>`
+      ).join('');
+
+      document.getElementById('slotsGrid').innerHTML = HOURS.map((h, i) => {
+        const b = isBooked(curCourt, curDay, h);
+        const pr = getSlotPrice(cObj, i);
+        const pk = pickedSlot && pickedSlot.hour === h;
+        return `<div class="slot ${b?'booked':(pk?'picked':'')}" onclick="${b?'':`pickSlot('${h}',${pr})`}">
+          <strong style="display:block;font-size:15px">${h}</strong>
+          <small class="num" style="color:${b?'var(--err)':'var(--g2)'}">${b ? 'محجوز' : pr + ' ج.م'}</small>
+        </div>`;
+      }).join('');
+
+      // Admin stats
+      document.getElementById('adTotalBooks').textContent = ST.bookings.length;
+      document.getElementById('adTotalRev').textContent = ST.bookings.reduce((a, b) => a + b.price, 0).toLocaleString() + ' ج.م';
+      document.getElementById('adBookList').innerHTML = ST.bookings.map((b, i) => `
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--b);flex-wrap:wrap;gap:8px">
+          <div><strong>${b.name}</strong> (${b.phone}) — ${b.courtName}<br/><small style="color:var(--m)">${b.day} • ${b.hour} • ${b.type==='weekly'?'ثابت أسبوعياً':'مرة واحدة'} • <b class="num">${b.price} ج.م</b></small></div>
+          <button class="btn btn-o" style="color:var(--err)" onclick="ST.bookings.splice(${i},1);saveSt(ST);render()">إلغاء الحجز</button>
+        </div>
+      `).join('') || '<p style="color:var(--m)">لا توجد حجوزات مسجلة بعد.</p>';
+    }
+
+    function pickSlot(hour, price) {
+      const cObj = ST.courts.find(c => c.id === curCourt);
+      pickedSlot = { hour, price, courtName: cObj.name };
+      document.getElementById('pCount').value = cObj.players || 10;
+      document.getElementById('pickedSummary').textContent = `${cObj.name} — ${curDay} الساعة ${hour} (${price} ج.م)`;
+      document.getElementById('bookCard').style.display = 'block';
+      updateSplit();
+      document.getElementById('bookCard').scrollIntoView({ behavior: 'smooth' });
+    }
+    function updateSplit() {
+      if (!pickedSlot) return;
+      const n = Math.max(1, Number(document.getElementById('pCount').value) || 1);
+      document.getElementById('perPlayer').textContent = Math.ceil(pickedSlot.price / n) + ' ج.م';
+    }
+    function confirmBooking(e) {
+      e.preventDefault();
+      if (!pickedSlot) return;
+      ST.bookings.unshift({
+        id: 'FP-' + Date.now().toString().slice(-4),
+        courtId: curCourt, courtName: pickedSlot.courtName, day: curDay, hour: pickedSlot.hour, price: pickedSlot.price,
+        name: document.getElementById('bName').value.trim(), phone: document.getElementById('bPhone').value.trim(),
+        type: document.getElementById('bType').value
+      });
+      saveSt(ST); pickedSlot = null; document.getElementById('bookCard').style.display = 'none';
+      render(); alert('تم تأكيد الحجز وقفل الساعة بنجاح!');
+    }
+    function toggleAdmin() {
+      if (document.getElementById('ownerView').style.display === 'block') return closeAdmin();
+      const pin = prompt('أدخل الرمز السري لصاحب الملعب (1234):');
+      if (pin !== '1234') return alert('الرمز غير صحيح.');
+      document.getElementById('playerView').style.display = 'none';
+      document.getElementById('ownerView').style.display = 'block';
+      render();
+    }
+    function closeAdmin() { document.getElementById('ownerView').style.display = 'none'; document.getElementById('playerView').style.display = 'block'; }
+    function addCourt() {
+      const n = document.getElementById('ncName').value.trim(), p = Number(document.getElementById('ncPrice').value);
+      if (!n || !p) return alert('اكتب اسم الملعب والسعر.');
+      ST.courts.push({ id: 'c' + Date.now(), name: n, type: 'ملعب جديد', offPeak: p, peak: p + 100, players: 10 });
+      saveSt(ST); document.getElementById('ncName').value = ''; document.getElementById('ncPrice').value = ''; render();
+    }
+    render();
+  </script>
+</body>
+</html>
