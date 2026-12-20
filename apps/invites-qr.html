@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FOX Invites QR — دعوات الأفراح والمناسبات الذكية بباركود الدخول</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root { --bg:#0C0A09; --s:#171412; --s2:#231E1A; --b:rgba(212,175,55,.25); --t:#FAF8F5; --m:#B8AFA6; --g:#D4AF37; --g2:#F3D98B; --ok:#10B981; --err:#EF4444; }
+    * { box-sizing:border-box; margin:0; padding:0; scrollbar-width:thin; scrollbar-color:var(--g) var(--bg); }
+    ::-webkit-scrollbar { width:9px; } ::-webkit-scrollbar-track { background:var(--bg); } ::-webkit-scrollbar-thumb { background:var(--g); border-radius:999px; }
+    html, body { max-width:100%; overflow-x:clip; font-family:'Tajawal','Plus Jakarta Sans',sans-serif; background:var(--bg); color:var(--t); line-height:1.7; -webkit-font-smoothing:antialiased; }
+    .num { font-family:'Plus Jakarta Sans',sans-serif; direction:ltr; unicode-bidi:embed; }
+    .wrap { max-width:920px; margin:0 auto; padding:20px 16px 64px; }
+
+    .top { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:20px; }
+    .btn { padding:9px 18px; border-radius:999px; border:1px solid transparent; font-family:inherit; font-weight:700; font-size:13px; cursor:pointer; text-decoration:none; display:inline-flex; align-items:center; gap:6px; }
+    .btn-g { background:var(--g); color:#0C0A09; }
+    .btn-o { background:var(--s2); border-color:var(--b); color:var(--t); }
+
+    /* Royal Invitation Card */
+    .invite-card { background:radial-gradient(circle at top, rgba(212,175,55,.16), var(--s) 65%); border:2px solid var(--g); outline:1px solid rgba(212,175,55,.35); outline-offset:-9px; border-radius:24px; padding:42px 26px; text-align:center; margin-bottom:20px; }
+    .invite-card h1 { font-size:clamp(28px,5vw,44px); color:var(--g2); margin:10px 0; }
+    .cd-row { display:flex; justify-content:center; gap:10px; flex-wrap:wrap; margin:18px 0; }
+    .cd-box { background:var(--bg); border:1px solid var(--b); border-radius:12px; padding:10px 16px; min-width:74px; }
+    .cd-box strong { display:block; font-size:22px; color:var(--g2); }
+    .cd-box small { font-size:11.5px; color:var(--m); }
+
+    .card { background:var(--s); border:1px solid var(--b); border-radius:18px; padding:22px; margin-bottom:16px; }
+    .grid2 { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:12px; }
+    .field { margin-bottom:10px; }
+    .field label { display:block; font-size:12.5px; color:var(--m); font-weight:700; margin-bottom:4px; }
+    .field input, .field select { width:100%; padding:10px 12px; border-radius:10px; border:1px solid var(--b); background:var(--bg); color:var(--t); font-family:inherit; font-size:14px; }
+
+    .ticket { background:#FFFFFF; color:#0C0A09; border-radius:18px; padding:22px; text-align:center; max-width:380px; margin:16px auto 0; border:3px solid var(--g); }
+    .ticket img { width:190px; height:190px; margin:10px auto; display:block; }
+    .scan-res { padding:14px; border-radius:12px; font-weight:700; margin-top:12px; display:none; }
+    .scan-res.ok { background:rgba(16,185,129,.16); border:1px solid var(--ok); color:#6EE7B7; }
+    .scan-res.err { background:rgba(239,68,68,.16); border:1px solid var(--err); color:#FCA5A5; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top">
+      <strong style="font-size:18px;color:var(--g2)">FOX Invites QR — دعوات الأفراح الذكية</strong>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn btn-o" onclick="openGateMode()">بوابة فحص الـ QR (أمن القاعة — PIN: 1234)</button>
+      </div>
+    </div>
+
+    <!-- GUEST INVITATION VIEW -->
+    <div id="guestView">
+      <section class="invite-card">
+        <small style="letter-spacing:2px;color:var(--m);font-weight:700">دعوة زفاف خاصة VIP</small>
+        <h1 id="evCouple">أحمد &amp; نورهان</h1>
+        <p style="color:var(--m);font-size:15px" id="evDetails">يسعدنا تشريفكم حفل زفافنا — قاعة القصر الملكي، التجمع الخامس</p>
+        <div class="cd-row" id="cdRow"></div>
+        <a class="btn btn-o" id="evMap" href="https://maps.google.com/?q=Cairo" target="_blank">فتح موقع القاعة على خرائط جوجل</a>
+      </section>
+
+      <div class="card">
+        <h3 style="margin-bottom:10px;color:var(--g2)">تأكيد الحضور (RSVP) واستلام تذكرة الدخول بالـ QR</h3>
+        <p style="color:var(--m);font-size:13.5px;margin-bottom:14px">يتم إصدار كود QR فريد يُستخدم <strong>مرة واحدة فقط</strong> على باب القاعة لمنع دخول غير المدعوين.</p>
+        <form onsubmit="confirmRsvp(event)">
+          <div class="grid2">
+            <div class="field"><label>اسم الضيف بالكامل</label><input id="gName" required placeholder="الاسم ثلاثي" /></div>
+            <div class="field"><label>رقم الموبايل (واتساب)</label><input id="gPhone" required placeholder="01xxxxxxxxx" /></div>
+          </div>
+          <div class="grid2">
+            <div class="field"><label>عدد الأفراد المرافقين</label><select id="gCount"><option value="1">فرد واحد</option><option value="2">فردين</option><option value="3">3 أفراد</option><option value="4">4 أفراد</option></select></div>
+            <div class="field"><label>كلمة تهنئة للعروسين (اختياري)</label><input id="gWish" placeholder="ألف مبروك وربنا يتمم على خير" /></div>
+          </div>
+          <button class="btn btn-g" style="width:100%;justify-content:center;padding:12px;font-size:15px" type="submit">تأكيد الحضور وإصدار تذكرة الـ QR</button>
+        </form>
+        <div id="ticketBox"></div>
+      </div>
+
+      <div class="card">
+        <h3 style="margin-bottom:10px;color:var(--g2)">دفتر التهاني للعروسين</h3>
+        <div id="wishWall"></div>
+      </div>
+    </div>
+
+    <!-- HALL GATE SCANNER & EVENT OWNER VIEW -->
+    <div id="gateView" style="display:none">
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:8px">
+          <h3 style="color:var(--g2)">بوابة أمن القاعة — فحص تذاكر الـ QR (Anti-Duplicate)</h3>
+          <button class="btn btn-o" onclick="closeGate()">رجوع للدعوة</button>
+        </div>
+        <div style="display:flex;gap:8px">
+          <input id="scanCode" placeholder="امسح أو اكتب كود التذكرة (مثال: INV-XXXX)..." style="flex:1;padding:10px 12px;border-radius:10px;border:1px solid var(--b);background:var(--bg);color:var(--t);font-family:inherit" />
+          <button class="btn btn-g" onclick="verifyGateTicket()">فحص وتسجيل الدخول</button>
+        </div>
+        <div class="scan-res" id="scanRes"></div>
+      </div>
+
+      <div class="card">
+        <h3 style="margin-bottom:10px">سجل المدعوين المؤكدين (<span id="attStats">0</span>)</h3>
+        <div id="guestList"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const KEY = 'fox_invites_qr_v1';
+    function loadSt() {
+      try { const r = localStorage.getItem(KEY); if (r) return JSON.parse(r); } catch (_) {}
+      return { eventDate: new Date(Date.now() + 14 * 86400000).toISOString(), guests: [], wishes: [] };
+    }
+    function saveSt(s) { localStorage.setItem(KEY, JSON.stringify(s)); }
+    let ST = loadSt();
+
+    function renderCountdown() {
+      const diff = Math.max(0, new Date(ST.eventDate).getTime() - Date.now());
+      const d = Math.floor(diff / 86400000), h = Math.floor((diff % 86400000) / 3600000), m = Math.floor((diff % 3600000) / 60000);
+      document.getElementById('cdRow').innerHTML = `<div class="cd-box"><strong class="num">${d}</strong><small>يوم</small></div><div class="cd-box"><strong class="num">${h}</strong><small>ساعة</small></div><div class="cd-box"><strong class="num">${m}</strong><small>دقيقة</small></div>`;
+    }
+
+    function renderWishesAndGuests() {
+      document.getElementById('wishWall').innerHTML = ST.wishes.map(w => `<div style="padding:10px 0;border-bottom:1px solid var(--b)"><strong>${w.name}</strong><p style="color:var(--m);font-size:13.5px">${w.text}</p></div>`).join('') || '<p style="color:var(--m)">كن أول من يكتب تهنئة للعروسين!</p>';
+      const checked = ST.guests.filter(g => g.checkedIn).length;
+      document.getElementById('attStats').textContent = `${ST.guests.length} دعوة • دخل القاعة: ${checked}`;
+      document.getElementById('guestList').innerHTML = ST.guests.map(g => `
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px solid var(--b)">
+          <div><strong>${g.name}</strong> (${g.count} فرد) — <span class="num" style="color:var(--g2)">${g.code}</span><br/><small style="color:var(--m)">${g.phone}</small></div>
+          <span style="color:${g.checkedIn?'var(--ok)':'var(--m)'};font-weight:700">${g.checkedIn ? 'تم الدخول (' + g.checkedAt + ')' : 'لم يحضر بعد'}</span>
+        </div>
+      `).join('') || '<p style="color:var(--m)">لا توجد دعوات مؤكدة بعد.</p>';
+    }
+
+    function confirmRsvp(e) {
+      e.preventDefault();
+      const name = document.getElementById('gName').value.trim(), phone = document.getElementById('gPhone').value.trim(), count = Number(document.getElementById('gCount').value), wish = document.getElementById('gWish').value.trim();
+      const code = 'INV-' + Math.random().toString(36).slice(2, 7).toUpperCase();
+      ST.guests.unshift({ code, name, phone, count, checkedIn: false, checkedAt: '' });
+      if (wish) ST.wishes.unshift({ name, text: wish });
+      saveSt(ST); renderWishesAndGuests();
+      const qrUrl = `https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(code)}`;
+      document.getElementById('ticketBox').innerHTML = `
+        <div class="ticket">
+          <small style="font-weight:700;color:#666">تذكرة دخول VIP — صالحة لمرة واحدة</small>
+          <h3 style="margin-top:4px">${name} (${count} فرد)</h3>
+          <img src="${qrUrl}" alt="QR Ticket" />
+          <strong class="num" style="font-size:18px;letter-spacing:2px">${code}</strong>
+          <p style="font-size:12px;color:#555;margin-top:6px">احفظ هذه الصورة وأبرزها على باب القاعة</p>
+        </div>`;
+    }
+
+    function openGateMode() {
+      if (prompt('أدخل رمز بوابة أمن القاعة (1234):') !== '1234') return alert('الرمز غير صحيح.');
+      document.getElementById('guestView').style.display = 'none';
+      document.getElementById('gateView').style.display = 'block';
+      renderWishesAndGuests();
+    }
+    function closeGate() { document.getElementById('gateView').style.display = 'none'; document.getElementById('guestView').style.display = 'block'; }
+
+    function verifyGateTicket() {
+      const code = document.getElementById('scanCode').value.trim().toUpperCase();
+      const res = document.getElementById('scanRes');
+      const g = ST.guests.find(x => x.code === code);
+      res.style.display = 'block';
+      if (!g) { res.className = 'scan-res err'; res.textContent = 'تذكرة غير صالحة أو غير مسجلة في كشف الدعوات!'; return; }
+      if (g.checkedIn) { res.className = 'scan-res err'; res.textContent = `تحذير تكرار! تم استخدام هذه التذكرة مسبقاً الساعة ${g.checkedAt} باسم ${g.name} — ممنوع الدخول مرتين!`; return; }
+      g.checkedIn = true; g.checkedAt = new Date().toLocaleTimeString('ar-EG');
+      saveSt(ST); renderWishesAndGuests();
+      res.className = 'scan-res ok'; res.textContent = `تذكرة سليمة 100% — أهلاً بك ${g.name} (عدد الأفراد: ${g.count}) — تم تسجيل الدخول بنجاح!`;
+    }
+
+    renderCountdown(); renderWishesAndGuests();
+  </script>
+</body>
+</html>
