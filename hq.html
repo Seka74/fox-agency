@@ -3,145 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>FOX HQ Command Center — لوحة الإدارة الموحدة</title>
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@600;700&display=swap" rel="stylesheet" />
-  <style>
-    :root { --bg:#0D0F12; --s:#15181E; --s2:#1C2028; --b:rgba(255,255,255,.09); --t:#F3F4F6; --m:#9CA3AF; --g:#C6A46C; --g2:#DEC18F; --ok:#22C55E; --err:#EF4444; }
-    * { box-sizing:border-box; margin:0; padding:0; }
-    body { font-family:'Cairo',sans-serif; background:var(--bg); color:var(--t); font-size:14px; }
-    .num { font-family:'Inter',sans-serif; direction:ltr; unicode-bidi:embed; }
-    .wrap { max-width:1260px; margin:0 auto; padding:20px 16px 60px; }
-    .card { background:var(--s); border:1px solid var(--b); border-radius:16px; padding:18px; margin-bottom:14px; }
-    .kpis { display:grid; grid-template-columns:repeat(auto-fit,minmax(175px,1fr)); gap:10px; margin-bottom:14px; }
-    .kpi { background:var(--s); border:1px solid var(--b); border-radius:14px; padding:14px; }
-    .kpi small { display:block; color:var(--m); font-size:12px; font-weight:600; }
-    .kpi strong { display:block; font-size:24px; color:var(--g2); margin-top:2px; }
-    .tabs { display:flex; gap:7px; flex-wrap:wrap; margin-bottom:14px; }
-    .tab { padding:8px 14px; border-radius:10px; border:1px solid var(--b); background:var(--s); color:var(--m); font-family:inherit; font-weight:700; cursor:pointer; }
-    .tab.active { background:var(--g); color:#0D0F12; border-color:var(--g); }
-    input, textarea { width:100%; padding:10px 12px; border-radius:10px; border:1px solid rgba(255,255,255,.14); background:var(--s2); color:var(--t); font-family:inherit; font-size:13.5px; }
-    .btn { padding:9px 15px; border-radius:10px; border:none; background:var(--g); color:#0D0F12; font-family:inherit; font-weight:800; cursor:pointer; font-size:13px; }
-    .tbl-box { overflow-x:auto; background:var(--s); border:1px solid var(--b); border-radius:14px; }
-    table { width:100%; border-collapse:collapse; font-size:13px; }
-    th, td { padding:11px 12px; border-bottom:1px solid var(--b); text-align:right; white-space:nowrap; }
-    th { background:var(--s2); color:var(--m); }
-  </style>
+  <title>FOX Agency HQ — وضع صيانة وأمان</title>
+  <style>body{font-family:system-ui,sans-serif;background:#0b1120;color:#f8fafc;display:grid;place-items:center;min-height:100vh;margin:0;padding:24px;text-align:center}.box{max-width:480px;background:#131c31;border:1px solid #334155;border-radius:16px;padding:28px}a{color:#38bdf8;font-weight:700}</style>
 </head>
 <body>
-  <div class="wrap">
-    <div id="loginBox" class="card" style="max-width:400px;margin:70px auto;text-align:center;border-top:3px solid var(--g)">
-      <h2 style="margin-bottom:6px">FOX HQ Command Center</h2>
-      <p style="font-size:12.5px;color:var(--m);margin-bottom:14px">لوحة التحكم السرية الموحدة لـ م / السيد علام</p>
-      <input id="hqPin" type="password" class="num" placeholder="••••" style="text-align:center;font-size:22px;letter-spacing:8px;margin-bottom:12px" onkeydown="if(event.key==='Enter') login()" />
-      <button class="btn" style="width:100%" onclick="login()">دخول غرفة العمليات</button>
-      <div id="lErr" style="color:var(--err);font-size:12.5px;margin-top:8px"></div>
-    </div>
-
-    <div id="hqApp" style="display:none">
-      <div class="card" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px">
-        <div>
-          <h1 style="font-size:20px;color:var(--g2)">FOX HQ — غرفة العمليات الموحدة</h1>
-          <p style="font-size:12.5px;color:var(--m)">طلبات التفعيل + Onboarding + المسوّقين + بطاقات NFC + الصالونات في شاشة واحدة</p>
-        </div>
-        <button class="btn" onclick="loadAll()">تحديث السحابة الآن</button>
-      </div>
-
-      <div class="kpis">
-        <div class="kpi"><small>طلبات تفعيل السيستمز</small><strong class="num" id="kLic">0</strong></div>
-        <div class="kpi"><small>طلبات Onboarding</small><strong class="num" id="kOnb">0</strong></div>
-        <div class="kpi"><small>شركاء السيلز (Affiliates)</small><strong class="num" style="color:var(--ok)" id="kAff">0</strong></div>
-        <div class="kpi"><small>بطاقات FOX NFC</small><strong class="num" id="kNfc">0</strong></div>
-        <div class="kpi"><small>صالونات FOX Barber</small><strong class="num" id="kBar">0</strong></div>
-      </div>
-
-      <div class="tabs">
-        <button class="tab active" onclick="showT('nfc',this)">إنشاء بطاقة NFC ذكية</button>
-        <button class="tab" onclick="showT('lic',this)">طلبات تفعيل السيستمز</button>
-        <button class="tab" onclick="showT('onb',this)">طلبات Onboarding</button>
-        <button class="tab" onclick="showT('aff',this)">شركاء السيلز</button>
-      </div>
-
-      <section id="t-nfc">
-        <div class="card">
-          <h3 style="margin-bottom:10px;color:var(--g2)">+ إنشاء صفحة بطاقة / استاند NFC لعميل جديد (في 30 ثانية)</h3>
-          <form id="nfcForm" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px">
-            <input id="nSlug" class="num" required placeholder="الرابط بالإنجليزي (مثال: ahmed-dentist)" />
-            <input id="nName" required placeholder="الاسم أو اسم المكان *" />
-            <input id="nRole" placeholder="المسمى الوظيفي / التخصص" />
-            <input id="nPhone" class="num" required placeholder="واتساب (201xxxxxxxxx)" />
-            <input id="nMaps" placeholder="رابط Google Maps للتقييمات" />
-            <input id="nSite" placeholder="رابط موقع / إنستجرام العميل" />
-            <div style="grid-column:1/-1"><button class="btn" type="submit">حفظ وتوليد رابط بطاقة الـ NFC فوراً</button></div>
-          </form>
-          <div id="nfcOut" style="margin-top:12px;font-weight:700;color:var(--ok)"></div>
-        </div>
-        <div class="tbl-box"><table><thead><tr><th>الرابط</th><th>الاسم</th><th>التخصص</th><th>واتساب</th><th>معاينة</th></tr></thead><tbody id="tbNfc"></tbody></table></div>
-      </section>
-
-      <section id="t-lic" style="display:none"><div class="tbl-box"><table><thead><tr><th>التاريخ</th><th>العميل</th><th>السيستم</th><th>الموبايل</th><th>التفاصيل</th></tr></thead><tbody id="tbLic"></tbody></table></div></section>
-      <section id="t-onb" style="display:none"><div class="tbl-box"><table><thead><tr><th>التاريخ</th><th>العميل</th><th>المشروع</th><th>الخدمة</th><th>الموبايل</th></tr></thead><tbody id="tbOnb"></tbody></table></div></section>
-      <section id="t-aff" style="display:none"><div class="tbl-box"><table><thead><tr><th>الكود</th><th>الاسم</th><th>واتساب / كاش</th><th>المحافظة</th></tr></thead><tbody id="tbAff"></tbody></table></div></section>
-    </div>
+  <div class="box">
+    <div style="color:#fbbf24;font-weight:800;margin-bottom:8px">نموذج ديمو / إدارة محمية</div>
+    <h1 style="font-size:22px;margin:0 0 10px">لوحة HQ مقفلة من المتصفح العام</h1>
+    <p style="color:#94a3b8;font-size:14px;line-height:1.7">تم قفل قواعد Firestore للأمان وحذف أي PIN من الواجهة العامة. الإدارة تتم عبر Firebase Auth فقط.</p>
+    <p style="margin-top:16px"><a href="index.html">العودة لموقع FOX Agency</a></p>
   </div>
-
-  <script>
-    const FB = 'https://firestore.googleapis.com/v1/projects/fox-systems-store/databases/(default)/documents';
-    function login() {
-      if (document.getElementById('hqPin').value.trim() !== '7474') { document.getElementById('lErr').textContent = 'الرمز غير صحيح'; return; }
-      document.getElementById('loginBox').style.display = 'none';
-      document.getElementById('hqApp').style.display = 'block';
-      loadAll();
-    }
-    function showT(id, btn) {
-      ['nfc','lic','onb','aff'].forEach(x => document.getElementById('t-'+x).style.display = x===id?'block':'none');
-      document.querySelectorAll('.tab').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-    }
-    async function fbList(col) {
-      try {
-        const r = await fetch(`${FB}/${col}?pageSize=150`, { cache: 'no-store' });
-        if (!r.ok) return [];
-        const j = await r.json();
-        return (j.documents || []).map(d => {
-          if (d.fields?.payload?.stringValue) { try { return JSON.parse(d.fields.payload.stringValue); } catch {} }
-          const o = {}; for (const [k, v] of Object.entries(d.fields || {})) o[k] = Object.values(v)[0];
-          return o;
-        });
-      } catch { return []; }
-    }
-    async function loadAll() {
-      const [lic, onb, aff, nfc, bar] = await Promise.all([
-        fbList('fox_license_orders'), fbList('fox_onboarding_orders'),
-        fbList('fox_affiliates'), fbList('fox_nfc_profiles'), fbList('fox_club_shops')
-      ]);
-      document.getElementById('kLic').textContent = lic.length;
-      document.getElementById('kOnb').textContent = onb.length;
-      document.getElementById('kAff').textContent = aff.length;
-      document.getElementById('kNfc').textContent = nfc.length;
-      document.getElementById('kBar').textContent = bar.length;
-
-      document.getElementById('tbNfc').innerHTML = nfc.map(x => `<tr><td class="num">${x.slug}</td><td><strong>${x.name}</strong></td><td>${x.role||''}</td><td class="num">${x.phone||''}</td><td><a style="color:var(--g2)" target="_blank" href="./nfc.html?u=${encodeURIComponent(x.slug)}">فتح البطاقة</a></td></tr>`).join('') || '<tr><td colspan="5" style="text-align:center;color:var(--m)">لا توجد بطاقات بعد</td></tr>';
-      document.getElementById('tbLic').innerHTML = lic.map(x => `<tr><td class="num">${(x.created_at||'').slice(0,16)}</td><td>${x.name||x.customer_name||'—'}</td><td>${x.system||x.product||'—'}</td><td class="num">${x.phone||'—'}</td><td>${x.notes||x.method||'—'}</td></tr>`).join('') || '<tr><td colspan="5" style="text-align:center;color:var(--m)">لا توجد طلبات</td></tr>';
-      document.getElementById('tbOnb').innerHTML = onb.map(x => `<tr><td class="num">${(x.created_at||'').slice(0,16)}</td><td>${x.name||'—'}</td><td><strong>${x.business||'—'}</strong></td><td>${x.service||'—'}</td><td class="num">${x.phone||'—'}</td></tr>`).join('') || '<tr><td colspan="5" style="text-align:center;color:var(--m)">لا توجد طلبات</td></tr>';
-      document.getElementById('tbAff').innerHTML = aff.map(x => `<tr><td class="num"><strong>${x.code||'—'}</strong></td><td>${x.name||'—'}</td><td class="num">${x.phone||'—'}</td><td>${x.city||'—'}</td></tr>`).join('') || '<tr><td colspan="4" style="text-align:center;color:var(--m)">لا يوجد شركاء بعد</td></tr>';
-    }
-    document.getElementById('nfcForm').addEventListener('submit', async e => {
-      e.preventDefault();
-      const slug = nSlug.value.trim().toLowerCase().replace(/[^a-z0-9-]/g, '-');
-      const doc = {
-        slug, name: nName.value.trim(), role: nRole.value.trim(),
-        phone: nPhone.value.replace(/\D/g, ''), maps_url: nMaps.value.trim() || 'https://maps.google.com',
-        links: nSite.value.trim() ? [{ label: 'الموقع / الصفحة الرسمية', url: nSite.value.trim() }] : []
-      };
-      await fetch(`${FB}/fox_nfc_profiles/${encodeURIComponent(slug)}`, {
-        method: 'PATCH', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ fields: { id: { stringValue: slug }, payload: { stringValue: JSON.stringify(doc) } } })
-      });
-      const fullUrl = `https://seka74.github.io/fox-agency/nfc.html?u=${encodeURIComponent(slug)}`;
-      document.getElementById('nfcOut').innerHTML = `تم إنشاء البطاقة! انسخ الرابط للكتابة على شريحة NFC: <a style="color:var(--g2)" target="_blank" href="${fullUrl}">${fullUrl}</a>`;
-      document.getElementById('nfcForm').reset();
-      loadAll();
-    });
-  </script>
 </body>
 </html>
