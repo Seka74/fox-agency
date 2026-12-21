@@ -86,6 +86,7 @@
       { num: 14, name: 'كريم عادل', type: 'كشف جديد', status: 'waiting' },
       { num: 15, name: 'سارة حسن', type: 'كشف مستعجل VIP', status: 'waiting' }
     ];
+    const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, m => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[m]));
     function render() {
       const now = queue.find(x => x.status === 'now') || queue[0];
       const waiting = queue.filter(x => x.status === 'waiting');
@@ -94,8 +95,8 @@
       document.getElementById('waitMin').textContent = '~' + (waiting.length * 12) + ' د';
       document.getElementById('qList').innerHTML = queue.filter(x => x.status !== 'done').map((x, i) => `
         <div class="q-item ${x.status==='now'?'now':''}">
-          <div><strong class="num" style="color:var(--acc);margin-left:6px">#${x.num}</strong><strong>${x.name}</strong> <span style="font-size:12px;color:var(--m)">• ${x.type}</span></div>
-          <div>${x.status==='now' ? '<span style="color:var(--ok);font-weight:700;font-size:12px">داخل الكشف</span>' : (staffMode ? `<button class="btn btn-warn" style="padding:4px 8px;font-size:11px" onclick="skipP(${x.num})">تخطي</button>` : '<span style="color:var(--m);font-size:12px">في الانتظار</span>')}</div>
+          <div><strong class="num" style="color:var(--acc);margin-left:6px">#${Number(x.num)}</strong><strong>${esc(x.name)}</strong> <span style="font-size:12px;color:var(--m)">• ${esc(x.type)}</span></div>
+          <div>${x.status==='now' ? '<span style="color:var(--ok);font-weight:700;font-size:12px">داخل الكشف</span>' : (staffMode ? `<button class="btn btn-warn" style="padding:4px 8px;font-size:11px" onclick="skipP(${Number(x.num)})">تخطي</button>` : '<span style="color:var(--m);font-size:12px">في الانتظار</span>')}</div>
         </div>`).join('');
     }
     function toggleStaff() {
