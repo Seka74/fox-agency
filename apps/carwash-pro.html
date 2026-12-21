@@ -67,11 +67,12 @@
       stage = stage >= 4 ? 1 : stage + 1;
       document.querySelectorAll('#stageRow .step').forEach((el, i) => el.classList.toggle('on', i < stage));
     }
+    const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, m => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[m]));
     document.getElementById('cwForm').addEventListener('submit', e => {
       e.preventDefault();
       const o = document.getElementById('cwOut');
       o.style.display = 'block';
-      o.innerHTML = `<strong>تم تسجيل حجز عربيتك (${cwCar.value})!</strong><br/>الخدمة: ${cwSvc.value}<br/>هتبعتلك رسالة أول ما العربية توصل مرحلة «جاهزة للاستلام».`;
+      o.innerHTML = `<strong>تم تسجيل حجز عربيتك (${esc(cwCar.value)})!</strong><br/>الخدمة: ${esc(cwSvc.value)}<br/>هتبعتلك رسالة أول ما العربية توصل مرحلة «جاهزة للاستلام».`;
     });
   </script>
 </body>
