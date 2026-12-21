@@ -59,23 +59,25 @@
       </div>
     </div>
 
-    <!-- Smart Google Review Shield (For NFC Review Stands!) -->
+    <!-- FLASH TAP Pricing & Direct Google Review + Private Feedback Channel -->
+    <div class="card" style="padding:16px;margin-top:14px">
+      <div style="font-size:12px;color:var(--g2);font-weight:800;margin-bottom:8px">أسعار FLASH TAP NFC الرسمية</div>
+      <div style="display:grid;gap:6px;font-size:13px">
+        <div style="display:flex;justify-content:space-between"><span>استاند تقييم Google / منيو NFC</span><strong class="num" style="color:var(--g2)">550 ج.م (عرض 3 بـ 1,500 ج.م)</strong></div>
+        <div style="display:flex;justify-content:space-between"><span>كارت NFC شخصي ذكي باللوجو</span><strong class="num" style="color:var(--g2)">300 ج.م</strong></div>
+        <div style="display:flex;justify-content:space-between"><span>ميدالية NFC ذكية للبراندات</span><strong class="num" style="color:var(--g2)">200 ج.م</strong></div>
+      </div>
+      <div style="font-size:11.5px;color:var(--m);margin-top:8px">متوافق مع جميع هواتف iPhone (XR فأحدث) وأندرويد الداعمة للـ NFC + كود QR احتياطي لكل الهواتف.</div>
+    </div>
+
     <div class="card shield">
-      <div style="font-size:11.5px;color:var(--g2);font-weight:700">SMART REVIEW SHIELD • تقييم تجربتك معنا</div>
-      <h3 style="font-size:16px;margin-top:4px">إيه تقييمك لخدمتنا النهارده؟</h3>
-      <div class="stars" id="starsBox">
-        <button class="star" onclick="pickStar(1)">★</button>
-        <button class="star" onclick="pickStar(2)">★</button>
-        <button class="star" onclick="pickStar(3)">★</button>
-        <button class="star" onclick="pickStar(4)">★</button>
-        <button class="star" onclick="pickStar(5)">★</button>
+      <div style="font-size:11.5px;color:var(--g2);font-weight:700">FLASH TAP • شاركنا تقييمك وملاحظاتك</div>
+      <h3 style="font-size:16px;margin-top:4px">يسعدنا معرفة رأيك في تجربتك معنا</h3>
+      <div style="display:grid;gap:8px;margin-top:12px">
+        <a id="gMapsGo" target="_blank" class="btn btn-gold" href="https://maps.google.com">قيّمنا مباشرة على خرائط Google ★</a>
       </div>
-      <div id="revGood" style="display:none">
-        <p style="font-size:13px;color:var(--ok);font-weight:700;margin-bottom:10px">شكراً جزيلاً! يسعدنا تشارك تقييمك على خرائط Google في ثانية:</p>
-        <a id="gMapsGo" target="_blank" class="btn btn-gold" href="https://maps.google.com">فتح تقييم Google Maps الآن ★</a>
-      </div>
-      <form id="revPriv" style="display:none;text-align:right" onsubmit="sendPrivateFeedback(event)">
-        <p style="font-size:12.5px;color:var(--m);margin-bottom:8px">نعتذر عن أي تقصير! اكتب ملاحظتك وهتوصل للإدارة فوراً لحلها:</p>
+      <form id="revPriv" style="text-align:right;margin-top:14px;padding-top:12px;border-top:1px solid var(--b)" onsubmit="sendPrivateFeedback(event)">
+        <p style="font-size:12.5px;color:var(--m);margin-bottom:8px">أو أرسل ملاحظة / شكوى خاصة للإدارة مباشرة لتحسين الخدمة:</p>
         <input id="fbPhone" placeholder="رقم موبايلك (اختياري للتواصل)" />
         <textarea id="fbTxt" rows="3" required placeholder="اكتب ملاحظتك هنا..."></textarea>
         <button class="btn btn-ghost" type="submit">إرسال الملاحظة للإدارة مباشرة</button>
@@ -84,7 +86,7 @@
     </div>
 
     <div class="foot">
-      بطاقة ذكية من <a href="./index.html">FOX Agency Smart NFC</a> • اطلب كارتك أو استاندك: <span class="num">01558565832</span>
+      بطاقة ذكية من <a href="./index.html">FLASH TAP • Smart NFC</a>
     </div>
   </div>
 
