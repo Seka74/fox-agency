@@ -24,53 +24,75 @@
   <div class="wrap">
     <div class="card" style="border-top:3px solid var(--g)">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
-        <span style="background:rgba(198,164,108,.15);color:var(--g2);padding:4px 12px;border-radius:999px;font-size:12px;font-weight:700">FOX AFFILIATES • اكسب كاش فوري</span>
+        <span style="background:rgba(198,164,108,.15);color:var(--g2);padding:4px 12px;border-radius:999px;font-size:12px;font-weight:700">FOX AFFILIATES • اكسب وفق اللائحة المعتمدة</span>
         <a href="./index.html" style="color:var(--m);font-size:12.5px;text-decoration:none">← العودة للموقع</a>
       </div>
       <h1 style="font-size:24px;margin-bottom:6px">انضم لشركاء FOX Agency واكسب عمولة فورية!</h1>
-      <p style="font-size:13.5px;color:var(--m)">رشّح خدماتنا لأي صاحب صالون، محل، عيادة، أو براند — وأول ما يشترك تستلم عمولتك كاش أو فودافون كاش في نفس اليوم!</p>
+      <p style="font-size:13.5px;color:var(--m)">رشّح خدماتنا لأي صاحب صالون، محل، عيادة، أو براند — وأول ما يشترك تستلم عمولتك كاش أو طرق الدفع مؤجلة لحين اعتماد البوابة وفق جدول التسليم المعتمد!</p>
 
       <div class="tiers">
         <div class="tier"><strong>200 ج.م</strong><span style="font-size:12px;color:var(--m)">كاش على كل صالون يشترك في FOX Barber Pro</span></div>
-        <div class="tier"><strong>15%</strong><span style="font-size:12px;color:var(--m)">عمولة على كل سيستم من الـ 20 سيستم أوفلاين</span></div>
+        <div class="tier"><strong>15%</strong><span style="font-size:12px;color:var(--m)">عمولة على كل سيستم من أنظمة FOX (<span data-fox-sys-count>5</span> أنظمة) أوفلاين</span></div>
         <div class="tier"><strong>10%</strong><span style="font-size:12px;color:var(--m)">عمولة على كل متجر إلكتروني أو بوت AI</span></div>
       </div>
 
       <form id="affForm">
         <div class="f"><label>اسمك الكامل *</label><input id="afName" required placeholder="مثال: كريم محمد" /></div>
-        <div class="f"><label>رقم واتساب / فودافون كاش لاستلام أرباحك *</label><input id="afPhone" required placeholder="01xxxxxxxxx" /></div>
+        <div class="f"><label>رقم واتساب / طرق الدفع مؤجلة لحين اعتماد البوابة لاستلام أرباحك *</label><input id="afPhone" required placeholder="01xxxxxxxxx" /></div>
         <div class="f"><label>محافظتك</label><input id="afCity" placeholder="القاهرة / الإسكندرية / المنصورة..." /></div>
+        <div id="afErr" style="display:none;color:#F87171;font-size:13px;font-weight:700;margin-bottom:10px"></div>
         <button class="btn" type="submit" id="afBtn">سجّل الآن واستلم كود الشريك الخاص بك</button>
       </form>
 
       <div id="afDone" style="display:none;margin-top:16px;padding:18px;border-radius:14px;background:rgba(34,197,94,.1);border:1px solid rgba(34,197,94,.35);text-align:center">
-        <div style="font-size:13px;color:var(--ok);font-weight:700">مبروك! تم تفعيل حساب الشريك الخاص بك</div>
+        <div style="font-size:13px;color:var(--ok);font-weight:700">تم تجهيز كود الشريك التجريبي بنجاح</div>
         <div style="font-size:26px;font-weight:800;color:var(--g2);margin:8px 0;font-family:'Inter',sans-serif" id="myCode"></div>
-        <p style="font-size:12.5px;color:var(--m);margin-bottom:12px">أي عميل يبعت الكود ده على واتساب FOX Agency (`01558565832`) بيتسجل باسمك وتستلم عمولتك فوراً!</p>
-        <a id="afWa" target="_blank" class="btn" style="display:inline-block;text-decoration:none;background:#16A34A;color:#fff">تأكيد الكود واستلام مواد التسويق على واتساب</a>
+        <p style="font-size:12.5px;color:var(--m);margin-bottom:12px">تُستحق العمولة بعد تأكيد البيع الفعلي وفق الشروط بالأسفل (الحد الأدنى 500 ج.م وخلال 7 أيام عمل).</p>
+        <a id="afWa" target="_blank" rel="noopener" class="btn" style="display:inline-block;text-decoration:none;background:#16A34A;color:#fff">تواصل واتساب (استفسار عام فقط)</a>
       </div>
     </div>
   </div>
 
   <script>
-    const FB = 'https://firestore.googleapis.com/v1/projects/fox-systems-store/databases/(default)/documents';
-    document.getElementById('affForm').addEventListener('submit', async e => {
+    document.getElementById('affForm').addEventListener('submit', e => {
       e.preventDefault();
-      const btn = document.getElementById('afBtn'); btn.disabled = true; btn.textContent = 'جاري إنشاء الكود...';
-      const clean = afPhone.value.replace(/\D/g, '');
-      const code = 'FOX-P-' + (clean.slice(-4) || Math.floor(1000+Math.random()*9000));
-      const doc = { code, name: afName.value.trim(), phone: clean, city: afCity.value.trim(), created_at: new Date().toISOString() };
-      try {
-        await fetch(`${FB}/fox_affiliates/${code}`, {
-          method: 'PATCH', headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ fields: { id: { stringValue: code }, payload: { stringValue: JSON.stringify(doc) } } })
-        });
-      } catch {}
+      const errEl = document.getElementById('afErr');
+      const clean = String(document.getElementById('afPhone').value || '').replace(/[\s\-]/g, '');
+      if (!/^01[0125]\d{8}$/.test(clean)) {
+        errEl.textContent = 'يرجى إدخال رقم موبايل مصري صحيح (11 رقماً يبدأ بـ 010/011/012/015)';
+        errEl.style.display = 'block';
+        return;
+      }
+      errEl.style.display = 'none';
+      const code = 'FOX-P-' + clean.slice(-4);
       document.getElementById('myCode').textContent = code;
-      document.getElementById('afWa').href = `https://wa.me/201558565832?text=${encodeURIComponent(`أهلاً FOX Agency 👋 سجلت كشريك تسويق وكودي هو: ${code}\nاسمي: ${doc.name}\nرقمي: ${doc.phone}`)}`;
+      document.getElementById('afWa').href = `https://wa.me/201558565832?text=${encodeURIComponent('السلام عليكم، استفسار عام فقط حول برنامج التسويق بالعمولة FOX Affiliates (كود مرجعي: ' + code + ')')}`;
       document.getElementById('affForm').style.display = 'none';
       document.getElementById('afDone').style.display = 'block';
     });
   </script>
+<section id="fox-affiliate-rules" dir="rtl" style="max-width:960px;margin:24px auto;padding:20px;background:#0f172a;border:1px solid #38bdf8;border-radius:14px;color:#e2e8f0;font-size:13px;line-height:1.8;"><h3 style="margin:0 0 8px;color:#38bdf8;">📜 قواعد وشروط برنامج التسويق بالعمولة (Affiliates)</h3><ul style="margin:0;padding-right:18px;"><li>العمولة تُستحق فقط بعد إتمام البيع الفعلي وتحصيل كامل قيمة التعاقد من العميل.</li><li>الحد الأدنى لصرف العمولات: <strong>500 ج.م</strong>، ويتم الصرف خلال <strong>7 أيام عمل</strong> بعد التأكيد (وليس وفق جدول التسليم المعتمد قبل التحقق).</li><li>يُشترط إدخال رقم موبايل مصري صحيح (11 رقماً يبدأ بـ 010/011/012/015)، ويُمنع الإحالة الذاتية.</li></ul></section>
+<script id="fox-aff-phone-val">
+document.addEventListener('DOMContentLoaded', function(){
+  document.querySelectorAll('form').forEach(function(frm){
+    frm.addEventListener('submit', function(e){
+      const ph = frm.querySelector('input[type="tel"],input[name*="phone"],input[id*="phone"]');
+      if (ph && !/^01[0125]\d{8}$/.test(String(ph.value||'').replace(/[\s\-]/g,''))) {
+        e.preventDefault(); e.stopImmediatePropagation();
+        alert('يرجى إدخال رقم موبايل مصري صحيح (11 رقماً يبدأ بـ 010/011/012/015)');
+      }
+    }, true);
+  });
+});
+</script>
+
+<section id="fox-legal-policies" dir="rtl" style="max-width:1100px;margin:32px auto;padding:20px;border-radius:16px;background:rgba(15,23,42,0.92);color:#e2e8f0;border:1px solid rgba(148,163,184,0.25);font-family:Cairo,Segoe UI,Tahoma,sans-serif;font-size:13px;line-height:1.8;">
+  <h3 style="margin:0 0 10px;color:#38bdf8;font-size:16px;">📋 السياسات والشروط الرسمية — FOX Agency &amp; FOX Systems</h3>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;">
+    <div><strong>🔒 سياسة الخصوصية:</strong> تعمل الأنظمة المكتبية محلياً على جهاز العميل (SQLite). أي مزامنة سحابية (FOX Live / Telegram) اختيارية بالكامل (Opt-in) ولا تعمل إلا بتفعيل صريح من المدير. في صفحات العرض التجريبي (Demo) لا تُجمع بيانات أو مستندات حقيقية.</div>
+    <div><strong>↩️ سياسة الاسترجاع والدعم:</strong> قبل الشراء يُتاح عرض وتجربة كاملة للنظام. يتم تسليم التفعيل بعد تأكيد التوافق التشغيلي؛ ويشمل الدعم الفني التثبيت وحل الأعطال البرمجية وفق الباقة المتفق عليها.</div>
+    <div><strong>📜 شروط الترخيص والأسعار:</strong> الترخيص مرتبط بجهاز واحد (Ed25519) غير قابل للنقل دون موافقة رسمية. أسعار FLASH TAP NFC ثابتة ومستقلة (ستاند 550 ج.م (3 بـ 1,500 ج.م) | بطاقة 300 ج.م | ميدالية 200 ج.م) ولا تخضع لخصومات باقات أخرى.</div>
+  </div>
+</section>
 </body>
 </html>

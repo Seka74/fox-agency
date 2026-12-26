@@ -14,7 +14,7 @@
     .phone { max-width:440px; margin:0 auto; }
     .card { background:var(--s); border:1px solid var(--b); border-radius:22px; overflow:hidden; box-shadow:0 24px 60px rgba(0,0,0,.55); margin-bottom:14px; }
     .cover { height:128px; background:linear-gradient(135deg, #1E1B16, #0D0F12 75%); position:relative; border-bottom:1px solid rgba(198,164,108,.28); }
-    .nfc-badge { position:absolute; top:14px; left:14px; background:rgba(198,164,108,.16); border:1px solid rgba(198,164,108,.45); color:var(--g2); padding:4px 11px; border-radius:999px; font-size:11px; font-weight:700; }
+    .nfc-badge { position:absolute; top:14px; left:14px; background:rgba(198,164,108,.16); border:1px solid rgba(198,164,108,.45); color:var(--g2); padding:4px 11px; border-radius:999px; font-size: 12px; font-weight:700; }
     .ava { width:88px; height:88px; border-radius:22px; background:#15181E; border:2.5px solid var(--g); margin:-44px auto 10px; position:relative; z-index:2; display:flex; align-items:center; justify-content:center; font-size:32px; font-weight:800; color:var(--g2); box-shadow:0 12px 26px rgba(0,0,0,.6); overflow:hidden; }
     .ava img { width:100%; height:100%; object-fit:cover; }
     .body { padding:0 20px 22px; text-align:center; }
@@ -34,7 +34,7 @@
     .star { font-size:32px; background:none; border:none; color:#374151; cursor:pointer; transition:transform .15s, color .15s; }
     .star.on { color:#FBBF24; transform:scale(1.12); }
     textarea, input { width:100%; padding:10px 12px; border-radius:11px; border:1px solid rgba(255,255,255,.14); background:var(--s2); color:var(--t); font-family:inherit; font-size:13.5px; margin-bottom:8px; }
-    .foot { text-align:center; font-size:11.5px; color:var(--m); margin-top:14px; }
+    .foot { text-align:center; font-size: 12px; color:var(--m); margin-top:14px; }
     .foot a { color:var(--g2); text-decoration:none; font-weight:700; }
   </style>
 </head>
@@ -52,7 +52,7 @@
 
         <div class="primary-row">
           <button class="btn btn-gold" onclick="saveVCard()">حفظ جهة الاتصال</button>
-          <a class="btn btn-wa" id="uWa" target="_blank" href="https://wa.me/201558565832">واتساب مباشر</a>
+          <a class="btn btn-wa" id="uWa" target="_blank" href="https://wa.me/201558565832">واتساب (استفسار عام فقط)</a>
         </div>
 
         <div id="uLinks"></div>
@@ -67,14 +67,14 @@
         <div style="display:flex;justify-content:space-between"><span>كارت NFC شخصي ذكي باللوجو</span><strong class="num" style="color:var(--g2)">300 ج.م</strong></div>
         <div style="display:flex;justify-content:space-between"><span>ميدالية NFC ذكية للبراندات</span><strong class="num" style="color:var(--g2)">200 ج.م</strong></div>
       </div>
-      <div style="font-size:11.5px;color:var(--m);margin-top:8px">متوافق مع جميع هواتف iPhone (XR فأحدث) وأندرويد الداعمة للـ NFC + كود QR احتياطي لكل الهواتف.</div>
+      <div style="font-size: 12px;color:var(--m);margin-top:8px">متوافق مع جميع هواتف iPhone (XR فأحدث) وأندرويد الداعمة للـ NFC + كود QR احتياطي لكل الهواتف.</div>
     </div>
 
     <div class="card shield">
-      <div style="font-size:11.5px;color:var(--g2);font-weight:700">FLASH TAP • شاركنا تقييمك وملاحظاتك</div>
+      <div style="font-size: 12px;color:var(--g2);font-weight:700">FLASH TAP • شاركنا تقييمك وملاحظاتك</div>
       <h3 style="font-size:16px;margin-top:4px">يسعدنا معرفة رأيك في تجربتك معنا</h3>
       <div style="display:grid;gap:8px;margin-top:12px">
-        <a id="gMapsGo" target="_blank" class="btn btn-gold" href="https://maps.google.com">قيّمنا مباشرة على خرائط Google ★</a>
+        <a id="gMapsGo" class="btn btn-gold" href="javascript:void(0)" aria-disabled="true" tabindex="-1" onclick="return false;" style="opacity:.68;cursor:not-allowed;pointer-events:none;">معاينة تجريبية — يُربط برابط تقييم Google (Place ID) الخاص بنشاطك عند التجهيز ★</a>
       </div>
       <form id="revPriv" style="text-align:right;margin-top:14px;padding-top:12px;border-top:1px solid var(--b)" onsubmit="sendPrivateFeedback(event)">
         <p style="font-size:12.5px;color:var(--m);margin-bottom:8px">أو أرسل ملاحظة / شكوى خاصة للإدارة مباشرة لتحسين الخدمة:</p>
@@ -96,15 +96,15 @@
       slug: 'elsayed-allam',
       name: 'م / السيد علام',
       role: 'مؤسس FOX Agency & FOX Systems',
-      bio: 'أنظمة إدارة أوفلاين مدى الحياة، متاجر إلكترونية، تطبيقات حجز وولاء، بوتات ذكاء اصطناعي، وحلول NFC الذكية.',
+      bio: 'أنظمة إدارة أوفلاين ترخيص دائم للجهاز الواحد وفق الشروط، متاجر إلكترونية، تطبيقات حجز وولاء، بوتات ذكاء اصطناعي، وحلول NFC الذكية.',
       phone: '201558565832',
       email: 'fox.agency.eg@gmail.com',
-      maps_url: 'https://maps.google.com/?q=Cairo+Egypt',
+      maps_url: '',
       links: [
-        { label: 'الموقع الرسمي — FOX Agency', url: 'https://seka74.github.io/fox-agency/' },
-        { label: 'متجر الـ 20 سيستم أوفلاين — FOX Systems', url: 'https://seka74.github.io/fox-systems/' },
-        { label: 'تطبيق حجز صالونات الحلاقة — FOX Barber Pro', url: 'https://seka74.github.io/fox-barber-club/' },
-        { label: 'بوابة الخدمات الإلكترونية — FOX Online', url: 'https://seka74.github.io/fox-online/' }
+        { label: 'الموقع الرسمي — FOX Agency', url: '#review-mode' },
+        { label: 'متجر أنظمة FOX (<span data-fox-sys-count>5</span> أنظمة) أوفلاين — FOX Systems', url: 'https://seka74.github.io/fox-systems/' },
+        { label: 'تطبيق حجز صالونات الحلاقة — FOX Barber Pro', url: '#review-mode' },
+        { label: 'بوابة الخدمات الإلكترونية — FOX Online', url: '#review-mode' }
       ]
     };
 
@@ -126,7 +126,29 @@
       document.getElementById('uRole').textContent = PROFILE.role || '';
       document.getElementById('uBio').textContent = PROFILE.bio || '';
       document.getElementById('uWa').href = `https://wa.me/${PROFILE.phone}`;
-      document.getElementById('gMapsGo').href = PROFILE.maps_url || 'https://maps.google.com';
+      const gBtn = document.getElementById('gMapsGo');
+      const hasRealMaps = Boolean(PROFILE.maps_url && !/YOUR_BUSINESS_PLACE_ID/i.test(PROFILE.maps_url) && /^https:\/\//i.test(PROFILE.maps_url));
+      if (hasRealMaps) {
+        gBtn.href = PROFILE.maps_url;
+        gBtn.target = '_blank';
+        gBtn.rel = 'noopener';
+        gBtn.removeAttribute('aria-disabled');
+        gBtn.removeAttribute('tabindex');
+        gBtn.onclick = null;
+        gBtn.style.opacity = '1';
+        gBtn.style.cursor = 'pointer';
+        gBtn.style.pointerEvents = 'auto';
+        gBtn.textContent = 'قيّمنا مباشرة على خرائط Google ★';
+      } else {
+        gBtn.href = 'javascript:void(0)';
+        gBtn.setAttribute('aria-disabled', 'true');
+        gBtn.setAttribute('tabindex', '-1');
+        gBtn.onclick = () => false;
+        gBtn.style.opacity = '0.68';
+        gBtn.style.cursor = 'not-allowed';
+        gBtn.style.pointerEvents = 'none';
+        gBtn.textContent = 'معاينة تجريبية — يُربط برابط تقييم Google (Place ID) الخاص بنشاطك عند التجهيز ★';
+      }
       if (slug) document.getElementById('uAva').textContent = PROFILE.name.trim().charAt(0);
       document.getElementById('uLinks').innerHTML = (PROFILE.links || []).map(l =>
         `<a class="link-btn" target="_blank" href="${l.url}"><span>${l.label}</span><span style="color:var(--g2)">←</span></a>`
@@ -141,33 +163,24 @@
       a.click();
     }
 
-    function pickStar(n) {
-      document.querySelectorAll('.star').forEach((s, i) => s.classList.toggle('on', i < n));
-      document.getElementById('revDone').style.display = 'none';
-      if (n >= 4) {
-        document.getElementById('revGood').style.display = 'block';
-        document.getElementById('revPriv').style.display = 'none';
-      } else {
-        document.getElementById('revGood').style.display = 'none';
-        document.getElementById('revPriv').style.display = 'block';
-      }
-    }
-
     async function sendPrivateFeedback(e) {
       e.preventDefault();
-      const id = 'FB-' + Date.now();
-      const doc = { id, profile: PROFILE.slug, phone: fbPhone.value.trim(), text: fbTxt.value.trim(), created_at: new Date().toISOString() };
-      try {
-        await fetch(`${FB}/fox_nfc_feedback/${id}`, {
-          method: 'PATCH', headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ fields: { id: { stringValue: id }, payload: { stringValue: JSON.stringify(doc) } } })
-        });
-      } catch {}
+      const txtEl = document.getElementById('fbTxt');
+      if (!txtEl || !txtEl.value.trim()) return;
       document.getElementById('revPriv').style.display = 'none';
       document.getElementById('revDone').style.display = 'block';
     }
 
     load();
   </script>
+
+<section id="fox-legal-policies" dir="rtl" style="max-width:1100px;margin:32px auto;padding:20px;border-radius:16px;background:rgba(15,23,42,0.92);color:#e2e8f0;border:1px solid rgba(148,163,184,0.25);font-family:Cairo,Segoe UI,Tahoma,sans-serif;font-size:13px;line-height:1.8;">
+  <h3 style="margin:0 0 10px;color:#38bdf8;font-size:16px;">📋 السياسات والشروط الرسمية — FOX Agency &amp; FOX Systems</h3>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;">
+    <div><strong>🔒 سياسة الخصوصية:</strong> تعمل الأنظمة المكتبية محلياً على جهاز العميل (SQLite). أي مزامنة سحابية (FOX Live / Telegram) اختيارية بالكامل (Opt-in) ولا تعمل إلا بتفعيل صريح من المدير. في صفحات العرض التجريبي (Demo) لا تُجمع بيانات أو مستندات حقيقية.</div>
+    <div><strong>↩️ سياسة الاسترجاع والدعم:</strong> قبل الشراء يُتاح عرض وتجربة كاملة للنظام. يتم تسليم التفعيل بعد تأكيد التوافق التشغيلي؛ ويشمل الدعم الفني التثبيت وحل الأعطال البرمجية وفق الباقة المتفق عليها.</div>
+    <div><strong>📜 شروط الترخيص والأسعار:</strong> الترخيص مرتبط بجهاز واحد (Ed25519) غير قابل للنقل دون موافقة رسمية. أسعار FLASH TAP NFC ثابتة ومستقلة (ستاند 550 ج.م (3 بـ 1,500 ج.م) | بطاقة 300 ج.م | ميدالية 200 ج.م) ولا تخضع لخصومات باقات أخرى.</div>
+  </div>
+</section>
 </body>
 </html>
