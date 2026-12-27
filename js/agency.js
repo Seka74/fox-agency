@@ -8,31 +8,31 @@
 
   const DIVISIONS = [
     {
-      pill: 'FOX Systems — 20 سيستم',
+      pill: 'FOX Systems — أنظمة FOX المتاحة',
       bg: 'linear-gradient(135deg,#0f172a 0%,#431407 100%)',
-      svg: `<svg width="60" height="60" viewBox="0 0 64 64" fill="none"><rect x="8" y="10" width="48" height="34" rx="5" stroke="#EA580C" stroke-width="2.5" fill="rgba(234,88,12,0.14)"/><line x1="22" y1="52" x2="42" y2="52" stroke="#F8FAFC" stroke-width="3" stroke-linecap="round"/><line x1="32" y1="44" x2="32" y2="52" stroke="#94A3B8" stroke-width="2.5"/></svg>`,
-      title: 'السيستمات الإدارية والكاشير + الهاردوير',
-      desc: '20 سيستم متخصص لكل مجال (محلات، مطاعم، صيدليات، عيادات، جيم، سناتر، ذهب، شحن...) بدون اشتراكات شهرية.',
-      points: ['شغالة أوفلاين 100% بسرعة فائقة', 'دعم سكانر الباركود وطابعات Xprinter 80T & 233B', 'ربط مباشر بموبايلك عبر FOX Live v3'],
-      linkText: 'تصفح الـ 20 سيستم',
+      svg: `<svg width="60" height="60" viewBox="0 0 64 64" fill="none"><rect x="8" y="10" width="48" height="34" rx="5" stroke="#9A3412" stroke-width="2.5" fill="rgba(234,88,12,0.14)"/><line x1="22" y1="52" x2="42" y2="52" stroke="#F8FAFC" stroke-width="3" stroke-linecap="round"/><line x1="32" y1="44" x2="32" y2="52" stroke="#94A3B8" stroke-width="2.5"/></svg>`,
+      title: 'السيستمات الإدارية الخمسة الأوفلاين',
+      desc: '5 أنظمة أوفلاين متخصصة (POS، Cafe، Dental، Mobile، Clinic) متاحة للتحميل التجريبي المباشر بكود مخصص لكل زائر بدون اشتراكات شهرية.',
+      points: ['تعمل أوفلاين محلياً (+ مزامنة سحابية اختيارية Opt-in) بسرعة فائقة', 'مهيّأة لطباعة 80mm وقارئ الباركود (تُختبر مباشرة بالنسخة التجريبية)', 'تحميل مباشر من GitHub Releases — الدفع والكوبونات مقفولة صراحةً'],
+      linkText: 'تصفح أنظمة FOX المتاحة',
       linkUrl: 'https://seka74.github.io/fox-systems/',
       quoteTopic: 'سيستم إداري (FOX Systems)'
     },
     {
       pill: 'FOX Commerce — E-Commerce',
       bg: 'linear-gradient(135deg,#0f172a 0%,#134e4a 100%)',
-      svg: `<svg width="60" height="60" viewBox="0 0 64 64" fill="none"><path d="M12 16H20L25 42H48L53 22H22" stroke="#2DD4BF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="27" cy="50" r="3.5" fill="#EA580C"/><circle cx="46" cy="50" r="3.5" fill="#EA580C"/></svg>`,
-      title: 'المتاجر الإلكترونية ببوابات الدفع',
-      desc: 'متجر إلكتروني احترافي سريع جاهز للبيع في 3–5 أيام ومربوط ببوابات الدفع المصرية وشركات الشحن.',
-      points: ['بوابات Paymob / Kashier / Fawry / InstaPay / COD', 'ربط Meta Pixel & TikTok Pixel للتمويل', 'إمكانية ربط المخزون مع FOX POS'],
-      linkText: 'جرّب المتجر الحي (Live Demo)',
-      linkUrl: 'https://seka74.github.io/fox-commerce-demo/',
-      quoteTopic: 'متجر إلكتروني ببوابات دفع'
+      svg: `<svg width="60" height="60" viewBox="0 0 64 64" fill="none"><path d="M12 16H20L25 42H48L53 22H22" stroke="#2DD4BF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="27" cy="50" r="3.5" fill="#9A3412"/><circle cx="46" cy="50" r="3.5" fill="#9A3412"/></svg>`,
+      title: 'المتاجر الإلكترونية المتكاملة',
+      desc: 'متجر إلكتروني سريع ومتجاوب للموبايل مع لوحة تحكم للمنتجات والطلبات (الدفع الإلكتروني مقفول لحين اعتماد البوابة رسمياً).',
+      points: ['تجهيز الدفع الإلكتروني مؤجل لحين اعتماد البوابة', 'ربط Meta Pixel & TikTok Pixel للتمويل', 'تجربة معاينة قبل التنفيذ'],
+      linkText: 'معاينة Karto (ديمو)',
+      linkUrl: 'https://seka74.github.io/karto-commerce/',
+      quoteTopic: 'متجر إلكتروني'
     },
     {
       pill: 'Websites & Funnels',
       bg: 'linear-gradient(135deg,#0f172a 0%,#1e3a8a 100%)',
-      svg: `<svg width="60" height="60" viewBox="0 0 64 64" fill="none"><rect x="10" y="12" width="44" height="40" rx="5" stroke="#60A5FA" stroke-width="2.5" fill="rgba(59,130,246,0.14)"/><line x1="10" y1="22" x2="54" y2="22" stroke="#F8FAFC" stroke-width="2"/><circle cx="17" cy="17" r="2" fill="#EA580C"/><circle cx="24" cy="17" r="2" fill="#34D399"/></svg>`,
+      svg: `<svg width="60" height="60" viewBox="0 0 64 64" fill="none"><rect x="10" y="12" width="44" height="40" rx="5" stroke="#60A5FA" stroke-width="2.5" fill="rgba(59,130,246,0.14)"/><line x1="10" y1="22" x2="54" y2="22" stroke="#F8FAFC" stroke-width="2"/><circle cx="17" cy="17" r="2" fill="#9A3412"/><circle cx="24" cy="17" r="2" fill="#34D399"/></svg>`,
       title: 'مواقع الشركات وصفحات الهبوط',
       desc: 'واجهات رسمية فخمة للشركات والعيادات والعقارات + صفحات هبوط عالية التحويل للإعلانات الممولة.',
       points: ['تصميم Anti-AI احترافي وسريع على الموبايل', 'تهيئة كاملة لمحركات البحث (SEO & Google Maps)', 'منيو إلكتروني QR وكروت NFC الذكية'],
@@ -43,7 +43,7 @@
     {
       pill: 'AI Automation & Bots',
       bg: 'linear-gradient(135deg,#1e1b4b 0%,#4c1d95 100%)',
-      svg: `<svg width="60" height="60" viewBox="0 0 64 64" fill="none"><rect x="14" y="18" width="36" height="28" rx="8" stroke="#A78BFA" stroke-width="2.5" fill="rgba(167,139,250,0.16)"/><circle cx="25" cy="31" r="3" fill="#F8FAFC"/><circle cx="39" cy="31" r="3" fill="#F8FAFC"/><path d="M26 39H38" stroke="#EA580C" stroke-width="2.5" stroke-linecap="round"/></svg>`,
+      svg: `<svg width="60" height="60" viewBox="0 0 64 64" fill="none"><rect x="14" y="18" width="36" height="28" rx="8" stroke="#A78BFA" stroke-width="2.5" fill="rgba(167,139,250,0.16)"/><circle cx="25" cy="31" r="3" fill="#F8FAFC"/><circle cx="39" cy="31" r="3" fill="#F8FAFC"/><path d="M26 39H38" stroke="#9A3412" stroke-width="2.5" stroke-linecap="round"/></svg>`,
       title: 'بوتات الذكاء الاصطناعي والأوتوميشن (n8n)',
       desc: 'موظف مبيعات ذكي شغال 24 ساعة بيرد على رسائل وكومنتات عملاءك بالعامية المصرية ويسجل الطلبات تلقائياً.',
       points: ['رد فوري على ماسنجر + كومنتات فيسبوك + إنستجرام + واتساب', 'حفظ بيانات العميل والأوردر في Google Sheets / CRM', 'متابعة تلقائية وتذكير بالمواعيد والاشتراكات'],
@@ -54,7 +54,7 @@
     {
       pill: 'Production & Ads',
       bg: 'linear-gradient(135deg,#0f172a 0%,#065f46 100%)',
-      svg: `<svg width="60" height="60" viewBox="0 0 64 64" fill="none"><path d="M12 46L24 32L34 38L52 18" stroke="#34D399" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M42 18H52V28" stroke="#EA580C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+      svg: `<svg width="60" height="60" viewBox="0 0 64 64" fill="none"><path d="M12 46L24 32L34 38L52 18" stroke="#34D399" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M42 18H52V28" stroke="#9A3412" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
       title: 'التصوير والموشن والماركتينج والتمويل',
       desc: 'من التصوير والمونتاج وكتابة المحتوى لحد إدارة حملات التمويل المربحة على Meta وTikTok.',
       points: ['فيديوهات إعلانية 16:9 وموشن جرافيك وتصميمات سوشيال', 'خطط محتوى شهرية واسكريبتات بيعية', 'إدارة حملات التمويل وتقليل تكلفة الرسالة ومضاعفة الـ ROAS'],
@@ -68,34 +68,19 @@
       svg: `<svg width="60" height="60" viewBox="0 0 64 64" fill="none"><circle cx="32" cy="32" r="20" stroke="#FB923C" stroke-width="2.5" fill="rgba(249,115,22,0.14)"/><ellipse cx="32" cy="32" rx="9" ry="20" stroke="#F8FAFC" stroke-width="2"/><line x1="12" y1="32" x2="52" y2="32" stroke="#F8FAFC" stroke-width="2"/></svg>`,
       title: 'بوابة FOX Online للخدمات الإلكترونية والألعاب',
       desc: 'منصة يومية فورية لخدمات التجنيد ومصر الرقمية والطلاب وتذاكر القطارات والفواتير وشحن الألعاب.',
-      points: ['30 خدمة إلكترونية بأسعار شاملة واضحة وطابور مباشر', 'دفع فوري عبر فودافون كاش وإنستاباي', 'متابعة فورية على واتساب لحين استلام الإيصال'],
+      points: ['30 خدمة إلكترونية بأسعار شاملة واضحة وطابور مباشر', 'طرق الدفع مؤجلة لحين اعتماد البوابة', 'متابعة فورية على واتساب لحين استلام الإيصال'],
       linkText: 'افتح بوابة FOX Online',
-      linkUrl: 'https://seka74.github.io/fox-online/',
+      linkUrl: '#review-mode',
       quoteTopic: null
     }
   ];
 
-  const SYSTEMS_20 = [
-    ['FOX POS', 'المحلات والسوبر ماركت', 'https://seka74.github.io/fox-pos/'],
-    ['FOX Cafe', 'الكافيهات والمطاعم', 'https://seka74.github.io/fox-cafe/'],
-    ['FOX Cyber', 'البلايستيشن والسايبر', 'https://seka74.github.io/fox-cyber/'],
-    ['FOX Mobile', 'محلات وصيانة الموبايل', 'https://seka74.github.io/fox-mobile/'],
-    ['FOX Dental', 'عيادات الأسنان', 'https://seka74.github.io/fox-dental/'],
-    ['FOX Gym', 'الجيم والنوادي الرياضية', 'https://seka74.github.io/fox-gym/'],
-    ['FOX Center', 'السناتر والمدرسين', 'https://seka74.github.io/fox-center/'],
-    ['FOX Salon', 'البيوتي سنتر والصالونات', 'https://seka74.github.io/fox-salon/'],
-    ['FOX Clinic', 'العيادات والمراكز الطبية', 'https://seka74.github.io/fox-clinic/'],
-    ['FOX Pharmacy', 'الصيدليات ومخازن الأدوية', 'https://seka74.github.io/fox-pharmacy/'],
-    ['FOX Laundry', 'المغاسل والدراي كلين', 'https://seka74.github.io/fox-laundry/'],
-    ['FOX Auto', 'مراكز صيانة السيارات', 'https://seka74.github.io/fox-auto/'],
-    ['FOX Lab', 'معامل التحاليل والأشعة', 'https://seka74.github.io/fox-lab/'],
-    ['FOX RealEstate', 'العقارات والشقق المفروشة', 'https://seka74.github.io/fox-realestate/'],
-    ['FOX Nursery', 'الحضانات ومراكز التخاطب', 'https://seka74.github.io/fox-nursery/'],
-    ['FOX Atelier', 'الأتيليهات وتأجير الفساتين', 'https://seka74.github.io/fox-atelier/'],
-    ['FOX Optical', 'محلات النظارات والبصريات', 'https://seka74.github.io/fox-optical/'],
-    ['FOX Courier', 'شركات الشحن والمناديب', 'https://seka74.github.io/fox-courier/'],
-    ['FOX Gold', 'محلات الذهب والمجوهرات', 'https://seka74.github.io/fox-gold/'],
-    ['FOX Vet', 'العيادات البيطرية', 'https://seka74.github.io/fox-vet/'],
+  const FOX_PUBLISHED_SYSTEMS = [
+    ['FOX POS (v4.0.0)', 'المحلات والسوبر ماركت والتجزئة', 'https://github.com/Seka74/fox-pos/releases/download/v4.0.0/FOX_POS_Setup_v4.0.0.exe'],
+    ['FOX Cafe (v2.0.0)', 'الكافيهات والمطاعم', 'https://github.com/Seka74/fox-cafe/releases/download/v2.0.0/FOX_Cafe_Setup_v2.0.0.exe'],
+    ['FOX Dental (v2.0.0)', 'عيادات ومراكز الأسنان', 'https://github.com/Seka74/fox-dental/releases/download/v2.0.0/FOX_Dental_Setup_v2.0.0.exe'],
+    ['FOX Mobile (v2.0.0)', 'محلات وصيانة الموبايل', 'https://github.com/Seka74/fox-mobile/releases/download/v2.0.0/FOX_Mobile_Setup_v2.0.0.exe'],
+    ['FOX Clinic (v2.0.0)', 'العيادات والمراكز الطبية', 'https://github.com/Seka74/fox-clinic/releases/download/v2.0.0/FOX_Clinic_Setup_v2.0.0.exe'],
   ];
 
   window.toggleTheme = function () {
@@ -112,7 +97,7 @@
         <div class="div-banner" style="background:${d.bg};">
           <div>
             <span class="div-pill">${d.pill}</span>
-            <div style="font-size:11px;color:#CBD5E1;margin-top:6px;font-weight:700;">FOX Agency Division</div>
+            <div style="font-size: 12px;color:#CBD5E1;margin-top:6px;font-weight:700;">FOX Agency Division</div>
           </div>
           <div>${d.svg}</div>
         </div>
@@ -134,13 +119,13 @@
   }
 
   function renderSystemsStrip() {
-    document.getElementById('systems-strip').innerHTML = SYSTEMS_20.map(([name, ar, url]) => `
+    document.getElementById('systems-strip').innerHTML = FOX_PUBLISHED_SYSTEMS.map(([name, ar, url]) => `
       <a href="${url}" target="_blank" class="sys-chip">
         <div>
           <strong>${name}</strong>
           <div style="margin-top:2px;"><span>${ar}</span></div>
         </div>
-        <small>تحميل وتجربة 24 ساعة مجاناً ←</small>
+        <small>تحميل وعرض تعريفي بعد المراجعة والموافقة ←</small>
       </a>
     `).join('');
   }
@@ -152,17 +137,17 @@
     const pain = document.getElementById('au-pain').value;
 
     const sysMap = {
-      retail: 'FOX POS + باقة طابعات Xprinter',
-      food: 'FOX Cafe + منيو إلكتروني QR',
-      medical: 'FOX Clinic / Pharmacy / Dental / Lab',
-      services: 'FOX Gym / Center / Salon / Auto / Laundry',
-      corporate: 'FOX RealEstate / Courier + موقع شركة رسمي'
+      retail: 'FOX POS v4.0.0 (تحميل تجريبي متاح)',
+      food: 'FOX Cafe v2.0.0 (تحميل تجريبي متاح)',
+      medical: 'FOX Clinic / FOX Dental v2.0.0 (تحميل تجريبي متاح)',
+      services: 'FOX Mobile v2.0.0 (تحميل تجريبي متاح)',
+      corporate: 'موقع شركة رسمي + بوت ذكاء اصطناعي'
     };
     const recSystem = sysMap[sector] || 'FOX POS';
     const stack = [
       `النظام الإداري المقترح: ${recSystem}`,
-      pain === 'sales' || pain === 'all' ? 'متجر إلكتروني ببوابات دفع (Paymob/InstaPay) + Meta Pixel + حملة تمويل إطلاقية' : 'صفحة هبوط سريعة + توثيق Google Maps',
-      pain === 'messages' || pain === 'all' ? 'بوت ذكاء اصطناعي (n8n + AI) للرد الفوري 24/7 على ماسنجر والكومنتات وواتساب' : 'ربط المتابعة اللحظية على موبايلك عبر FOX Live v3'
+      pain === 'sales' || pain === 'all' ? 'متجر إلكتروني (الدفع الإلكتروني مؤجل لحين اعتماد البوابة) + Meta Pixel' : 'صفحة هبوط سريعة + توثيق Google Maps',
+      pain === 'messages' || pain === 'all' ? 'بوت ذكاء اصطناعي (n8n + AI) للرد الفوري 24/7 على ماسنجر والكومنتات وواتساب' : 'تحميل النسخة التجريبية واختبارها محلياً على جهازك'
     ];
 
     const waMsg = `السلام عليكم م/ السيد علام، عملت الفحص الرقمي المجاني على موقع FOX Agency لمشروعي:\n\nاسم المشروع: ${name}\nالتوصية المقترحة:\n• ${stack.join('\n• ')}\n\nحابب أحجز معاينة مجانية باسم مشروعي!`;
