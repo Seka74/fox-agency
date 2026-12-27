@@ -290,7 +290,7 @@
             <div class="slide-copy">
               <span class="slide-tag">FOX SYSTEMS • 5 أنظمة أوفلاين</span>
               <h1>حمّل النسخة التجريبية (7 أيام من أول تشغيل) للخمس أنظمة مع كود مخصص لك</h1>
-              <p>أنظمة FOX الخمسة (POS v4.1.0 وCafe / Dental / Mobile / Clinic v2.1.0) تعمل محلياً أوفلاين بدون اشتراكات شهرية — متاحة للتحميل التجريبي المباشر، والدفع الإلكتروني والكوبونات مقفولة صراحةً.</p>
+              <p>أنظمة FOX الخمسة (POS v4.1.1 وCafe / Dental / Mobile / Clinic v2.1.0) تعمل محلياً أوفلاين بدون اشتراكات شهرية — متاحة للتحميل التجريبي المباشر، والدفع الإلكتروني والكوبونات مقفولة صراحةً.</p>
               <div style="display:flex;gap:10px;flex-wrap:wrap">
                 <a class="btn btn-primary" href="#foxSystemsTrialSec">حمّل النسخة التجريبية + كودك</a>
                 <a class="btn btn-ghost" href="https://seka74.github.io/fox-systems/" target="_blank" rel="noopener">افتح موقع FOX Systems</a>
@@ -425,12 +425,12 @@
       </div>
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(235px,1fr));gap:12px">
         <div style="background:var(--surface-2);border:1px solid var(--border);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:8px">
-          <span style="font-size:11.5px;font-weight:800;color:#fb923c">v4.1.0 • 23.73 MB</span>
+          <span style="font-size:11.5px;font-weight:800;color:#fb923c">v4.1.1 • 23.73 MB</span>
           <strong style="font-size:15.5px">FOX POS — ERP Edition</strong>
           <span style="font-size:12.5px;color:var(--muted)">المحلات والسوبر ماركت والتجزئة</span>
           <div style="display:flex;gap:6px;margin-top:auto;flex-wrap:wrap">
             <button type="button" class="btn btn-primary" style="flex:1;padding:8px 10px" onclick="window.FOX_TRIAL && FOX_TRIAL.open('fox-pos')">تحميل + كودك</button>
-            <a class="btn btn-ghost" style="padding:8px 10px" href="https://github.com/Seka74/fox-pos/releases/download/v4.1.0/FOX_POS_Setup_v4.1.0.exe" target="_blank" rel="noopener">.exe</a>
+            <a class="btn btn-ghost" style="padding:8px 10px" href="https://github.com/Seka74/fox-pos/releases/download/v4.1.1/FOX_POS_Setup_v4.1.1.exe" target="_blank" rel="noopener">.exe</a>
           </div>
         </div>
         <div style="background:var(--surface-2);border:1px solid var(--border);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:8px">
@@ -740,7 +740,7 @@
 
     const BOT_SYSTEM_PROMPT = `أنت المساعد الذكي الرسمي لشركة FOX Agency بإدارة م / السيد علام (واتساب: 01558565832).
 تحدث بعامية مصرية راقية ومختصرة. لا تخترع أسعاراً لباقات الأنظمة أو المواقع أو الدعم؛ الأسعار المعلنة فقط هي FLASH TAP NFC (كارت 300 ج.م، ميدالية 200 ج.م، باقة 550 ج.م بدل 750، و3 باقات بـ 1,500 ج.م).
-الأنظمة المتاحة للتحميل التجريبي المباشر بكود مخصص هي الخمسة فقط: FOX POS v4.1.0، FOX Cafe v2.1.0، FOX Dental v2.1.0، FOX Mobile v2.1.0، FOX Clinic v2.1.0. الدفع الإلكتروني والكوبونات مقفولة صراحةً.`;
+الأنظمة المتاحة للتحميل التجريبي المباشر بكود مخصص هي الخمسة فقط: FOX POS v4.1.1، FOX Cafe v2.1.0، FOX Dental v2.1.0، FOX Mobile v2.1.0، FOX Clinic v2.1.0. الدفع الإلكتروني والكوبونات مقفولة صراحةً.`;
 
     const botHistory = [{ role: 'system', content: BOT_SYSTEM_PROMPT }];
     let botBusy = false;
@@ -784,7 +784,7 @@
       if (/عياد|اسنان/.test(t))
         return 'عندنا نظامين منشورين للقطاع الطبي: FOX Dental لعيادات الأسنان وFOX Clinic للعيادات الطبية — متاحين للتحميل التجريبي المباشر بكود مخصص من الموقع.';
       if (/مطعم|كافيه|كاشير|سوبر ماركت|ملابس|موبايل|سيستم|نظام/.test(t))
-        return 'عندنا 5 أنظمة إدارة أوفلاين متاحة حالياً للتحميل التجريبي المباشر بكود مخصص: FOX POS (v4.1.0)، FOX Cafe، FOX Dental، FOX Mobile، وFOX Clinic (v2.1.0). الدفع الإلكتروني والكوبونات مقفولة صراحةً.';
+        return 'عندنا 5 أنظمة إدارة أوفلاين متاحة حالياً للتحميل التجريبي المباشر بكود مخصص: FOX POS (v4.1.1)، FOX Cafe، FOX Dental، FOX Mobile، وFOX Clinic (v2.1.0). الدفع الإلكتروني والكوبونات مقفولة صراحةً.';
       if (/سعر|بكام|تكلف|كام|خصم|كوبون|غالي|تخفيض/.test(t))
         return 'الأسعار المعلنة والمعتمدة حالياً هي منتجات FLASH TAP NFC فقط (كارت 300 ج.م، ميدالية 200 ج.م، الباقة 550 ج.م بدل 750، و3 باقات بـ 1,500 ج.م). أما أنظمة FOX الخمسة فمتاحة للتحميل التجريبي المباشر مجاناً، والتسعير النهائي يُعتمد رسمياً بعد المعاينة. الدفع والكوبونات مقفولة حالياً.';
       if (/مدة|وقت|تسليم|كام يوم|امتي/.test(t))
