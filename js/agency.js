@@ -76,11 +76,11 @@
   ];
 
   const FOX_PUBLISHED_SYSTEMS = [
-    ['FOX POS (v4.1.1)', 'المحلات والسوبر ماركت والتجزئة', 'https://github.com/Seka74/fox-pos/releases/download/v4.1.1/FOX_POS_Setup_v4.1.1.exe'],
-    ['FOX Cafe (v2.1.0)', 'الكافيهات والمطاعم', 'https://github.com/Seka74/fox-cafe/releases/download/v2.1.0/FOX_Cafe_Setup_v2.1.0.exe'],
-    ['FOX Dental (v2.1.0)', 'عيادات ومراكز الأسنان', 'https://github.com/Seka74/fox-dental/releases/download/v2.1.0/FOX_Dental_Setup_v2.1.0.exe'],
-    ['FOX Mobile (v2.1.0)', 'محلات وصيانة الموبايل', 'https://github.com/Seka74/fox-mobile/releases/download/v2.1.0/FOX_Mobile_Setup_v2.1.0.exe'],
-    ['FOX Clinic (v2.1.0)', 'العيادات والمراكز الطبية', 'https://github.com/Seka74/fox-clinic/releases/download/v2.1.0/FOX_Clinic_Setup_v2.1.0.exe'],
+    ['FOX POS (v4.1.2)', 'المحلات والسوبر ماركت والتجزئة', 'https://github.com/Seka74/fox-pos/releases/download/v4.1.2/FOX_POS_Setup_v4.1.2.exe'],
+    ['FOX Cafe (v2.1.1)', 'الكافيهات والمطاعم', 'https://github.com/Seka74/fox-cafe/releases/download/v2.1.1/FOX_Cafe_Setup_v2.1.1.exe'],
+    ['FOX Dental (v2.1.1)', 'عيادات ومراكز الأسنان', 'https://github.com/Seka74/fox-dental/releases/download/v2.1.1/FOX_Dental_Setup_v2.1.1.exe'],
+    ['FOX Mobile (v2.1.1)', 'محلات وصيانة الموبايل', 'https://github.com/Seka74/fox-mobile/releases/download/v2.1.1/FOX_Mobile_Setup_v2.1.1.exe'],
+    ['FOX Clinic (v2.1.1)', 'العيادات والمراكز الطبية', 'https://github.com/Seka74/fox-clinic/releases/download/v2.1.1/FOX_Clinic_Setup_v2.1.1.exe'],
   ];
 
   window.toggleTheme = function () {
@@ -137,10 +137,10 @@
     const pain = document.getElementById('au-pain').value;
 
     const sysMap = {
-      retail: 'FOX POS v4.1.1 (تجربة 7 أيام — تحميل تجريبي متاح)',
-      food: 'FOX Cafe v2.1.0 (تجربة 7 أيام — تحميل تجريبي متاح)',
-      medical: 'FOX Clinic / FOX Dental v2.1.0 (تجربة 7 أيام — تحميل تجريبي متاح)',
-      services: 'FOX Mobile v2.1.0 (تجربة 7 أيام — تحميل تجريبي متاح)',
+      retail: 'FOX POS v4.1.2 (تجربة 7 أيام — تحميل تجريبي متاح)',
+      food: 'FOX Cafe v2.1.1 (تجربة 7 أيام — تحميل تجريبي متاح)',
+      medical: 'FOX Clinic / FOX Dental v2.1.1 (تجربة 7 أيام — تحميل تجريبي متاح)',
+      services: 'FOX Mobile v2.1.1 (تجربة 7 أيام — تحميل تجريبي متاح)',
       corporate: 'موقع شركة رسمي + بوت ذكاء اصطناعي'
     };
     const recSystem = sysMap[sector] || 'FOX POS';
